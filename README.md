@@ -6,7 +6,7 @@ Minecraft Java multi-server bot generator. The web page creates a local `config.
 
 - Node.js 18 or newer.
 - A Minecraft Java server that permits this type of client and supports offline-mode username authentication.
-- A server account/password only if that server uses `/register` or `/login`.
+- A server password only if that server asks the bot to use `/register` or `/login`; the generator allows this field to be blank.
 
 > This project uses Mineflayer with `auth: "offline"`. It does not sign in to Microsoft/Minecraft accounts and cannot join servers that require authenticated online-mode accounts. Follow the server's rules; do not use the bot to bypass anti-bot checks or access restrictions.
 
