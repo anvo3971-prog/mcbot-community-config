@@ -45,7 +45,7 @@
       try { return new URL(`http://[${host}]/`).hostname.length > 0; }
       catch (_) { return false; }
     }
-    if (/^\\d+(?:\\.\\d+){3}$/.test(host)) {
+    if (/^\d+(?:\.\d+){3}$/.test(host)) {
       const parts = host.split('.').map(Number);
       return parts.every(part => Number.isInteger(part) && part >= 0 && part <= 255);
     }
