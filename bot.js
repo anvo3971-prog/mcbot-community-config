@@ -2,6 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const net = require('node:net');
 const mineflayer = require('mineflayer');
 
 const configPath = path.join(__dirname, 'config.json');
@@ -15,6 +16,10 @@ try {
   config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 } catch (error) {
   console.error('[MCBOT] config.json không hợp lệ:', error.message);
+  process.exit(1);
+}
+if (!config || typeof config !== 'object' || Array.isArray(config)) {
+  console.error('[MCBOT] config.json phải là một object JSON.');
   process.exit(1);
 }
 
@@ -40,8 +45,11 @@ const PASSWORD = String(config.serverPassword);
 const OWNER_NAME = String(config.ownerName).trim();
 const OWNER = OWNER_NAME.toLowerCase();
 const validMinecraftName = /^[A-Za-z0-9_]{3,16}$/;
-if (!/^[A-Za-z0-9.-]+$/.test(HOST) || HOST.startsWith('.') || HOST.endsWith('.') || HOST.includes('..')) {
-  console.error('[MCBOT] Host chỉ được chứa chữ, số, dấu chấm và dấu gạch ngang.');
+const validHostname = HOST.length <= 253 && HOST.split('.').every(label =>
+  label.length >= 1 && label.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
+);
+if (net.isIP(HOST) === 0 && !validHostname) {
+  console.error('[MCBOT] Host phải là domain, IPv4 hoặc IPv6 hợp lệ.');
   process.exit(1);
 }
 if (!validMinecraftName.test(USERNAME)) {
@@ -213,13 +221,28 @@ async function clickAndWaitForGui(window, slot, label) {
   const beforeSnapshot = windowSnapshot(window);
   console.log(`[MCBOT] ${label}: click slot ${slot}.`);
   await bot.clickWindow(slot, 0, 0);
-  const deadline = Date.now() + 2600;
+
+  // Một số server đóng GUI cũ trước rồi mới mở GUI kế tiếp.
+  // Không kết luận "đã xong" ngay tại frame đầu tiên currentWindow = null.
+  const deadline = Date.now() + 5000;
+  let closedAt = 0;
+
   while (Date.now() < deadline) {
     await delay(150);
     const current = bot.currentWindow;
-    if (current && (current !== window || windowSnapshot(current) !== beforeSnapshot)) return current;
-    if (!current) return null;
+
+    if (current && (current !== window || windowSnapshot(current) !== beforeSnapshot)) {
+      return current;
+    }
+
+    if (!current) {
+      if (!closedAt) closedAt = Date.now();
+      if (Date.now() - closedAt >= 1800) return null;
+    } else {
+      closedAt = 0;
+    }
   }
+
   return null;
 }
 
@@ -299,6 +322,7 @@ async function onWindowOpen(window) {
   const flow = activeFlow;
   try {
     await delay(250);
+    if (activeFlow !== flow) return;
     if (flow === 'spawn') await processSpawnGui(window);
     else if (flow === 'tpa') await processTpaGui(window);
   } catch (error) {
@@ -329,7 +353,11 @@ function beginTpa() {
   tpaCooldownUntil = Date.now() + 8000;
   activeFlow = 'tpa';
   console.log(`[MCBOT] Chủ ${config.ownerName} yêu cầu treo. Đang gửi /tpa ${config.ownerName}.`);
-  sendChatSafely(`/tpa ${config.ownerName}`);
+  if (!sendChatSafely(`/tpa ${config.ownerName}`)) {
+    activeFlow = null;
+    console.log('[MCBOT] Chưa gửi được lệnh TPA; bot chưa sẵn sàng chat.');
+    return;
+  }
   setTimeout(() => {
     if (activeFlow === 'tpa' && !guiBusy) {
       console.log('[MCBOT] Chưa nhận được GUI TPA. Không tự click; kiểm tra server có yêu cầu xác nhận không.');
