@@ -241,87 +241,56 @@ function findGreenAcceptSlot(window) {
   return candidates[0] || null;
 }
 
-function findConfirmationSlot(window) {
-  const candidates = [];
-  (window?.slots || []).forEach((item, slot) => {
-    if (!item) return;
-    const text = itemText(item);
-    if (ACCEPT_WORDS.some(word => text.includes(word))) {
-      candidates.push({ slot, name: item.name, displayName: item.displayName });
-    }
-  });
-  return candidates.length === 1 ? candidates[0] : null;
-}
-
-async function clickThenSlotZero(window, firstSlot, flowName) {
-  const beforeWindow = window;
-  const beforeSnapshot = windowSnapshot(window);
-  console.log(`[MCBOT] ${flowName}: click slot ${firstSlot}.`);
-  await bot.clickWindow(firstSlot, 0, 0);
-  const deadline = Date.now() + 2600;
-  let nextWindow = null;
-  while (Date.now() < deadline) {
-    await delay(150);
-    const current = bot.currentWindow;
-    if (current && (current !== beforeWindow || windowSnapshot(current) !== beforeSnapshot)) {
-      nextWindow = current;
-      break;
-    }
-    if (!current) break;
-  }
-
-  if (!nextWindow) {
-    console.log(`[MCBOT] ${flowName}: không có GUI mới/cập nhật; dừng để tránh click nhầm.`);
-    return false;
-  }
-
-  const confirmation = findConfirmationSlot(nextWindow);
-  if (!confirmation) {
-    console.log(`[MCBOT] ${flowName}: GUI mới không có đúng một nút xác nhận nhận diện được; không click tự động.`);
-    logWindow(nextWindow, `${flowName} - GUI xác nhận cần kiểm tra`);
-    return false;
-  }
-
-  console.log(`[MCBOT] ${flowName}: nhận diện nút xác nhận tại slot ${confirmation.slot} (${confirmation.name}).`);
-  await bot.clickWindow(confirmation.slot, 0, 0);
-  return true;
-}
-
 async function processSpawnGui(window, depth = 0) {
   logWindow(window, `AUTO SPAWN - đọc menu bước ${depth + 1}`);
+  if (depth > 5) {
+    console.log('[MCBOT] Menu spawn vượt quá 6 bước; dừng để tránh lặp vô hạn.');
+    activeFlow = null;
+    return;
+  }
+
   const match = findSurvivalSlot(window);
   if (match) {
-    console.log(`[MCBOT] Nhận diện Survival tại slot ${match.slot}: ${match.name} / ${stripFormatting(match.displayName || '')}`);
-    await clickThenSlotZero(window, match.slot, 'AUTO SPAWN');
+    console.log(`[MCBOT] Chọn mục Survival tại slot ${match.slot}: ${match.name} / ${stripFormatting(match.displayName || '')}`);
+    const nextWindow = await clickAndWaitForGui(window, match.slot, 'AUTO SPAWN - chọn Survival');
+
+    // Survival là một lựa chọn menu, không phải nút xác nhận chung.
+    // Nếu server mở menu kế tiếp, đọc menu đó rồi tiếp tục chọn mục được nhận diện.
+    if (nextWindow) {
+      return processSpawnGui(nextWindow, depth + 1);
+    }
+
     activeFlow = null;
-    console.log('[MCBOT] AUTO SPAWN kết thúc. Kiểm tra vị trí và tin nhắn server để xác nhận đã vào đúng thế giới.');
+    console.log('[MCBOT] Đã click mục Survival. GUI đã đóng hoặc không cập nhật; kiểm tra trạng thái trong game để xác nhận đã vào đúng chế độ.');
     return;
   }
 
   // Nếu menu hiện tại chưa có Survival, thử Compass/Nether Star có trong chính GUI.
   const fallback = depth < 3 ? findCompassOrStarSlot(window) : null;
   if (fallback) {
-    console.log(`[MCBOT] Chưa thấy Survival; tìm thấy ${fallback.name} trong GUI tại slot ${fallback.slot}. Thử mở menu kế tiếp.`);
-    const nextWindow = await clickAndWaitForGui(window, fallback.slot, 'AUTO SPAWN - menu phụ');
+    console.log(`[MCBOT] Chưa thấy Survival; chọn ${fallback.name} trong GUI tại slot ${fallback.slot} để mở menu kế tiếp.`);
+    const nextWindow = await clickAndWaitForGui(window, fallback.slot, 'AUTO SPAWN - mở menu phụ');
     if (nextWindow) return processSpawnGui(nextWindow, depth + 1);
   }
 
-  console.log('[MCBOT] Không nhận diện được Survival/Sinh tồn hoặc menu Compass/Nether Star tiếp theo. Không click đoán; xem danh sách slot ở trên.');
+  console.log('[MCBOT] Không nhận diện được mục Survival/Sinh tồn hoặc Compass/Nether Star. Không click đoán; xem danh sách slot ở trên.');
   activeFlow = null;
 }
 
 async function processTpaGui(window) {
-  const match = findGreenAcceptSlot(window);
   logWindow(window, 'AUTO TPA - đọc menu');
+  const match = findGreenAcceptSlot(window);
   if (!match) {
     console.log('[MCBOT] Không tìm được kính xanh lá xác nhận duy nhất. Không click đoán; kiểm tra danh sách GUI ở trên.');
     activeFlow = null;
     return;
   }
-  console.log(`[MCBOT] Tìm thấy kính xanh tại slot ${match.slot}: ${match.name}`);
-  await clickThenSlotZero(window, match.slot, 'AUTO TPA');
+
+  // Kính xanh chính là nút chấp nhận TPA trên menu này: chỉ click đúng slot đó.
+  console.log(`[MCBOT] Click nút chấp nhận TPA tại slot ${match.slot}: ${match.name}`);
+  await bot.clickWindow(match.slot, 0, 0);
   activeFlow = null;
-  console.log('[MCBOT] AUTO TPA đã xử lý GUI. Hãy xác nhận bot đã teleport.');
+  console.log('[MCBOT] Đã click nút chấp nhận TPA. Kiểm tra tin nhắn server/vị trí để xác nhận teleport.');
 }
 
 async function onWindowOpen(window) {
