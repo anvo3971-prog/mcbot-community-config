@@ -48,7 +48,8 @@ const validMinecraftName = /^[A-Za-z0-9_]{3,16}$/;
 const validHostname = HOST.length <= 253 && HOST.split('.').every(label =>
   label.length >= 1 && label.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
 );
-if (net.isIP(HOST) === 0 && !validHostname) {
+const looksLikeIPv4 = /^\\d+(?:\\.\\d+){3}$/.test(HOST);
+if (net.isIP(HOST) === 0 && (!validHostname || looksLikeIPv4)) {
   console.error('[MCBOT] Host phải là domain, IPv4 hoặc IPv6 hợp lệ.');
   process.exit(1);
 }
@@ -130,16 +131,16 @@ function handleAuthMessage(message) {
 
   if (looksRegister && !authCommandsSent.has('register')) {
     authPromptSeen = true;
-    authCommandsSent.add('register');
     console.log('[MCBOT] Server yêu cầu đăng ký. Đang gửi /register (không in mật khẩu ra log).');
-    sendChatSafely(`/register ${PASSWORD} ${PASSWORD}`);
+    if (sendChatSafely(`/register ${PASSWORD} ${PASSWORD}`)) authCommandsSent.add('register');
+    else console.log('[MCBOT] Chưa gửi được /register; chờ prompt tiếp theo để thử lại.');
     return;
   }
   if (looksLogin && !authCommandsSent.has('login')) {
     authPromptSeen = true;
-    authCommandsSent.add('login');
     console.log('[MCBOT] Server yêu cầu đăng nhập. Đang gửi /login (không in mật khẩu ra log).');
-    sendChatSafely(`/login ${PASSWORD}`);
+    if (sendChatSafely(`/login ${PASSWORD}`)) authCommandsSent.add('login');
+    else console.log('[MCBOT] Chưa gửi được /login; chờ prompt tiếp theo để thử lại.');
     return;
   }
 
