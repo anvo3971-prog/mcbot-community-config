@@ -56,10 +56,10 @@
     if (!data.username) missing.push('tên bot');
     if (!data.serverPassword.trim()) missing.push('mật khẩu server');
     if (!data.ownerName) missing.push('tên chủ');
-    if (data.username.length > 16) missing.push('tên bot tối đa 16 ký tự');
-    if (data.ownerName.length > 16) missing.push('tên chủ tối đa 16 ký tự');
+    if (!/^[A-Za-z0-9.-]+$/.test(data.host) || data.host.startsWith('.') || data.host.endsWith('.') || data.host.includes('..')) missing.push('host chỉ gồm chữ, số, dấu chấm hoặc dấu gạch ngang');
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(data.username)) missing.push('tên bot 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(data.ownerName)) missing.push('tên chủ 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
     if (/\s/.test(data.serverPassword)) missing.push('mật khẩu không được chứa khoảng trắng');
-    if (/[\r\n]/.test(data.host + data.username + data.ownerName)) missing.push('thông tin không được chứa xuống dòng');
     if (missing.length) {
       message.textContent = 'Vui lòng nhập đúng và đủ thông tin: ' + missing.join(', ') + '.';
       message.classList.remove('ok');
@@ -82,7 +82,7 @@
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     message.textContent = 'Đủ thông tin. Đã tạo và tải config.json.';
     message.classList.add('ok');
     result.classList.add('show');
