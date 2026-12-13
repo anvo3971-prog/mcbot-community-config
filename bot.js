@@ -37,7 +37,21 @@ const HOST = String(config.host).trim();
 const PORT = Number(config.port);
 const USERNAME = String(config.username).trim();
 const PASSWORD = String(config.serverPassword);
-const OWNER = String(config.ownerName).trim().toLowerCase();
+const OWNER_NAME = String(config.ownerName).trim();
+const OWNER = OWNER_NAME.toLowerCase();
+const validMinecraftName = /^[A-Za-z0-9_]{3,16}$/;
+if (!/^[A-Za-z0-9.-]+$/.test(HOST) || HOST.startsWith('.') || HOST.endsWith('.') || HOST.includes('..')) {
+  console.error('[MCBOT] Host chỉ được chứa chữ, số, dấu chấm và dấu gạch ngang.');
+  process.exit(1);
+}
+if (!validMinecraftName.test(USERNAME)) {
+  console.error('[MCBOT] Tên bot phải dài 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới.');
+  process.exit(1);
+}
+if (!validMinecraftName.test(OWNER_NAME)) {
+  console.error('[MCBOT] Tên chủ phải dài 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới.');
+  process.exit(1);
+}
 const SURVIVAL_WORDS = ['survival', 'sinh ton'];
 const ACCEPT_WORDS = ['accept', 'confirm', 'yes', 'agree', 'chap nhan', 'dong y', 'xac nhan', 'teleport'];
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -75,7 +89,7 @@ function logWindow(window, label = 'GUI') {
 
 let bot;
 let authPromptSeen = false;
-let authSent = false;
+const authCommandsSent = new Set();
 let lobbyStarted = false;
 let activeFlow = null; // null | 'spawn' | 'tpa'
 let guiBusy = false;
@@ -105,25 +119,23 @@ function handleAuthMessage(message) {
   const looksRegister = /\/register|please register|dang ky|register first/.test(text);
   const looksLogin = /\/login|please login|vui long dang nhap|hay dang nhap|not logged in/.test(text);
 
-  if (!authSent && looksRegister) {
+  if (looksRegister && !authCommandsSent.has('register')) {
     authPromptSeen = true;
-    authSent = true;
-    console.log('[MCBOT] Server yêu cầu đăng ký. Đang gửi lệnh /register (không in mật khẩu ra log).');
+    authCommandsSent.add('register');
+    console.log('[MCBOT] Server yêu cầu đăng ký. Đang gửi /register (không in mật khẩu ra log).');
     sendChatSafely(`/register ${PASSWORD} ${PASSWORD}`);
-    setTimeout(() => startLobbyOnce('sau lệnh đăng ký'), 2500);
     return;
   }
-  if (!authSent && looksLogin) {
+  if (looksLogin && !authCommandsSent.has('login')) {
     authPromptSeen = true;
-    authSent = true;
-    console.log('[MCBOT] Server yêu cầu đăng nhập. Đang gửi lệnh /login (không in mật khẩu ra log).');
+    authCommandsSent.add('login');
+    console.log('[MCBOT] Server yêu cầu đăng nhập. Đang gửi /login (không in mật khẩu ra log).');
     sendChatSafely(`/login ${PASSWORD}`);
-    setTimeout(() => startLobbyOnce('sau lệnh đăng nhập'), 2500);
     return;
   }
 
-  if (/logged in|login successful|dang nhap thanh cong|dang ky thanh cong|successfully registered/.test(text)) {
-    startLobbyOnce('server xác nhận đăng nhập');
+  if (/logged in|login successful|dang nhap thanh cong|dang ky thanh cong|successfully registered|you are now registered|da dang nhap/.test(text)) {
+    startLobbyOnce('server xác nhận xác thực');
   }
 }
 
@@ -227,6 +239,18 @@ function findGreenAcceptSlot(window) {
   return candidates[0] || null;
 }
 
+function findConfirmationSlot(window) {
+  const candidates = [];
+  (window?.slots || []).forEach((item, slot) => {
+    if (!item) return;
+    const text = itemText(item);
+    if (ACCEPT_WORDS.some(word => text.includes(word))) {
+      candidates.push({ slot, name: item.name, displayName: item.displayName });
+    }
+  });
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
 async function clickThenSlotZero(window, firstSlot, flowName) {
   const beforeWindow = window;
   const beforeSnapshot = windowSnapshot(window);
@@ -245,18 +269,20 @@ async function clickThenSlotZero(window, firstSlot, flowName) {
   }
 
   if (!nextWindow) {
-    console.log(`[MCBOT] ${flowName}: chưa thấy GUI mới/cập nhật; không click slot 0 để tránh click nhầm.`);
+    console.log(`[MCBOT] ${flowName}: không có GUI mới/cập nhật; dừng để tránh click nhầm.`);
     return false;
   }
 
-  if (firstSlot !== 0 && nextWindow.slots?.[0]) {
-    console.log(`[MCBOT] ${flowName}: GUI đã cập nhật; click slot 0.`);
-    await bot.clickWindow(0, 0, 0);
-    return true;
+  const confirmation = findConfirmationSlot(nextWindow);
+  if (!confirmation) {
+    console.log(`[MCBOT] ${flowName}: GUI mới không có đúng một nút xác nhận nhận diện được; không click tự động.`);
+    logWindow(nextWindow, `${flowName} - GUI xác nhận cần kiểm tra`);
+    return false;
   }
 
-  console.log(`[MCBOT] ${flowName}: GUI mới không có item tại slot 0 hoặc slot đầu đã được chọn; dừng an toàn.`);
-  return false;
+  console.log(`[MCBOT] ${flowName}: nhận diện nút xác nhận tại slot ${confirmation.slot} (${confirmation.name}).`);
+  await bot.clickWindow(confirmation.slot, 0, 0);
+  return true;
 }
 
 async function processSpawnGui(window, depth = 0) {
