@@ -40,6 +40,19 @@
   const message = document.getElementById('message');
   const result = document.getElementById('result');
   const clean = value => String(value || '').trim();
+  const validHost = host => {
+    if (host.includes(':')) {
+      try { return new URL(`http://[${host}]/`).hostname.length > 0; }
+      catch (_) { return false; }
+    }
+    if (/^\\d+(?:\\.\\d+){3}$/.test(host)) {
+      const parts = host.split('.').map(Number);
+      return parts.every(part => Number.isInteger(part) && part >= 0 && part <= 255);
+    }
+    return host.length <= 253 && host.split('.').every(label =>
+      label.length >= 1 && label.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
+    );
+  };
   form.addEventListener('submit', event => {
     event.preventDefault();
     result.classList.remove('show');
@@ -56,7 +69,7 @@
     if (!data.username) missing.push('tên bot');
     if (!data.serverPassword.trim()) missing.push('mật khẩu server');
     if (!data.ownerName) missing.push('tên chủ');
-    if (!/^[A-Za-z0-9.-]+$/.test(data.host) || data.host.startsWith('.') || data.host.endsWith('.') || data.host.includes('..')) missing.push('host chỉ gồm chữ, số, dấu chấm hoặc dấu gạch ngang');
+    if (!validHost(data.host)) missing.push('host phải là domain, IPv4 hoặc IPv6 hợp lệ');
     if (!/^[A-Za-z0-9_]{3,16}$/.test(data.username)) missing.push('tên bot 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
     if (!/^[A-Za-z0-9_]{3,16}$/.test(data.ownerName)) missing.push('tên chủ 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
     if (/\s/.test(data.serverPassword)) missing.push('mật khẩu không được chứa khoảng trắng');
