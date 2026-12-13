@@ -48,7 +48,7 @@ const validMinecraftName = /^[A-Za-z0-9_]{3,16}$/;
 const validHostname = HOST.length <= 253 && HOST.split('.').every(label =>
   label.length >= 1 && label.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
 );
-const looksLikeIPv4 = /^\\d+(?:\\.\\d+){3}$/.test(HOST);
+const looksLikeIPv4 = /^\d+(?:\.\d+){3}$/.test(HOST);
 if (net.isIP(HOST) === 0 && (!validHostname || looksLikeIPv4)) {
   console.error('[MCBOT] Host phải là domain, IPv4 hoặc IPv6 hợp lệ.');
   process.exit(1);
