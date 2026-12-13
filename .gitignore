@@ -1,0 +1,5 @@
+# Private bot configuration and local dependencies
+config.json
+node_modules/
+npm-debug.log*
+.DS_Store
