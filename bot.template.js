@@ -5,7 +5,7 @@ const mineflayer = require('mineflayer');
 
 const config = /*__MCBOT_CONFIG__*/;
 if (!config || typeof config !== 'object' || Array.isArray(config)) {
-  console.error('[MCBOT] config.json phải là một object JSON.');
+  console.error('[MCBOT] Cấu hình nhúng trong bot.js phải là một object JSON.');
   process.exit(1);
 }
 
