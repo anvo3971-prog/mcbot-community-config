@@ -118,7 +118,7 @@ function handleAuthMessage(message) {
   if (looksRegister && !authCommandsSent.has('register')) {
     authPromptSeen = true;
     if (!PASSWORD) {
-      console.log('[MCBOT] Server yêu cầu /register nhưng chưa có mật khẩu trong config.json. Điền serverPassword rồi khởi động lại bot.');
+      console.log('[MCBOT] Server yêu cầu /register nhưng bạn chưa nhập serverPassword khi tạo bot.js. Hãy tạo lại bot.js với mật khẩu server rồi khởi động lại.');
       return;
     }
     console.log('[MCBOT] Server yêu cầu đăng ký. Đang gửi /register (không in mật khẩu ra log).');
@@ -129,7 +129,7 @@ function handleAuthMessage(message) {
   if (looksLogin && !authCommandsSent.has('login')) {
     authPromptSeen = true;
     if (!PASSWORD) {
-      console.log('[MCBOT] Server yêu cầu /login nhưng chưa có mật khẩu trong config.json. Điền serverPassword rồi khởi động lại bot.');
+      console.log('[MCBOT] Server yêu cầu /login nhưng bạn chưa nhập serverPassword khi tạo bot.js. Hãy tạo lại bot.js với mật khẩu server rồi khởi động lại.');
       return;
     }
     console.log('[MCBOT] Server yêu cầu đăng nhập. Đang gửi /login (không in mật khẩu ra log).');
