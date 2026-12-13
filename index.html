@@ -31,22 +31,22 @@
         <div class="privacy">🔒 Riêng tư: dữ liệu được ghép vào mã ngay trong trình duyệt. Trang không gửi thông tin lên máy chủ. Mã tạo ra có thể chứa mật khẩu server, đừng chia sẻ công khai.</div>
         <div id="result" class="result">
           <strong>Đã tạo bot riêng và mã kích hoạt!</strong>
-          <div class="hint">Mỗi bot được lưu trong thư mục riêng. Dùng lệnh cài đặt một lần; những lần sau chỉ cần nhập mã kích hoạt vào Termux.</div>
+          <div class="hint">Mỗi cấu hình có thư mục và lệnh chạy riêng trong Termux. Cài một lần; lần sau nhập mã là chạy.</div>
           <div class="activation-panel">
             <label for="activationCodeOutput">MÃ KÍCH HOẠT RIÊNG</label>
             <output id="activationCodeOutput" class="activation-code"></output>
-            <div class="hint">Giữ mã này. Nhập đúng mã tại dấu nhắc Termux để chạy bot đã lưu.</div>
+            <div class="hint">Đây cũng chính là lệnh chạy bot. Giữ mã này để dùng những lần sau.</div>
           </div>
           <div class="actions result-actions">
-            <button class="btn primary" id="copySetup" type="button">SAO CHÉP LỆNH CÀI ĐẶT</button>
-            <button class="btn secondary" id="copyActivation" type="button">SAO CHÉP MÃ KÍCH HOẠT</button>
+            <button class="btn primary" id="copySetup" type="button">SAO CHÉP LỆNH CÀI ĐẶT (1 LẦN)</button>
+            <button class="btn secondary" id="copyActivation" type="button">SAO CHÉP MÃ CHẠY BOT</button>
           </div>
-          <label for="codeOutput">Mã nguồn bot.js đã tạo và lưu riêng khi cài đặt</label>
+          <label for="codeOutput">Mã nguồn bot.js đã tạo</label>
           <textarea id="codeOutput" class="code-output" readonly spellcheck="false"></textarea>
-          <div class="hint">Nếu mã kích hoạt bị trùng với một bot đã lưu, trình cài sẽ dừng và không ghi đè dữ liệu cũ.</div>
+          <div class="hint">Mỗi mã có 64 bit ngẫu nhiên. Nếu một mã đã tồn tại trên máy, trình cài sẽ từ chối ghi đè bot cũ.</div>
         </div>
       </form>
-      <div class="steps"><b>Cách dùng MCBOT:</b><br>1. Tạo bot trên trang và nhấn <code>SAO CHÉP LỆNH CÀI ĐẶT</code>.<br>2. Dán lệnh đó vào Termux một lần. Nó tự lưu bot vào thư mục riêng, cài thư viện dùng chung và tạo lệnh kích hoạt.<br>3. Lần sau chỉ cần mở Termux, nhập mã kích hoạt đã cấp rồi nhấn Enter.<br>4. Tạo bot khác sẽ có mã và thư mục khác; bot cũ không bị ghi đè.</div>
+      <div class="steps"><b>Cách dùng:</b><br>1. Nhấn <code>SAO CHÉP LỆNH CÀI ĐẶT (1 LẦN)</code> rồi dán vào Termux.<br>2. Trình cài tự tạo thư mục bot riêng, lưu <code>bot.js</code>, cài Mineflayer và tạo lệnh kích hoạt.<br>3. Từ lần sau, chỉ cần mở Termux và nhập mã kích hoạt hiện trên web rồi nhấn Enter — không cần <code>cd</code>, không cần dán lại mã nguồn.<br>4. Mỗi bot có mã riêng. Tạo bot khác không ghi đè bot đang có.</div>
     </section>
     <div class="footer">MCBOT Community · Community-made project · Không liên kết với Mojang/Microsoft</div>
   </main>
@@ -63,10 +63,10 @@
 
   const validHost = host => {
     if (host.includes(':')) {
-      try { return new URL(`http://[${host}]/`).hostname.length > 0; }
+      try { return new URL('http://[' + host + ']/').hostname.length > 0; }
       catch (_) { return false; }
     }
-    if (/^\\d+(?:\\.\\d+){3}$/.test(host)) {
+    if (/^\d+(?:\.\d+){3}$/.test(host)) {
       const parts = host.split('.').map(Number);
       return parts.every(part => Number.isInteger(part) && part >= 0 && part <= 255);
     }
@@ -95,22 +95,22 @@
       "const path = require('node:path');",
       "const os = require('node:os');",
       "const { spawnSync } = require('node:child_process');",
-      `const activationCode = ${JSON.stringify(currentActivationCode)};`,
-      `const botSource = ${JSON.stringify(codeOutput.value)};`,
+      "const activationCode = " + JSON.stringify(currentActivationCode) + ";",
+      "const botSource = " + JSON.stringify(codeOutput.value) + ";",
       "const prefix = process.env.PREFIX;",
-      "if (!prefix || !fs.existsSync(path.join(prefix, 'bin'))) { console.error('Lệnh này chỉ dành cho Termux.'); process.exit(1); }",
+      "if (!prefix || !fs.existsSync(path.join(prefix, 'bin', 'bash'))) { console.error('Lệnh này chỉ chạy trong Termux.'); process.exit(1); }",
+      "if (!/^MCB[A-F0-9]{16}$/.test(activationCode)) { console.error('Mã kích hoạt không hợp lệ.'); process.exit(1); }",
       "const home = os.homedir();",
       "const root = path.join(home, '.mcbot-community');",
       "const profiles = path.join(root, 'profiles');",
       "const profile = path.join(profiles, activationCode);",
       "const runtime = path.join(root, 'runtime');",
       "const launcher = path.join(prefix, 'bin', activationCode);",
-      "if (fs.existsSync(profile) || fs.existsSync(launcher)) { console.error('Mã ' + activationCode + ' đã tồn tại. Không ghi đè bot cũ. Hãy tạo mã mới trên Generator.'); process.exit(2); }",
+      "if (fs.existsSync(profile) || fs.existsSync(launcher)) { console.error('Mã ' + activationCode + ' đã tồn tại. Không ghi đè bot cũ. Muốn chạy bot cũ, chỉ nhập mã đó; muốn cài bot khác, tạo mã mới.'); process.exit(2); }",
       "fs.mkdirSync(profiles, { recursive: true });",
       "fs.mkdirSync(runtime, { recursive: true });",
       "fs.mkdirSync(profile);",
       "const botPath = path.join(profile, 'bot.js');",
-      "let installedLauncher = false;",
       "try {",
       "  fs.writeFileSync(botPath, botSource, { flag: 'wx' });",
       "  const install = spawnSync('npm', ['install', '--prefix', runtime, 'mineflayer@^4.39.0'], { stdio: 'inherit' });",
@@ -120,26 +120,36 @@
       "  if (check.error) throw check.error;",
       "  if (check.status !== 0) throw new Error('bot.js không vượt qua kiểm tra cú pháp.');",
       "  const bash = path.join(prefix, 'bin', 'bash');",
-      "  const launcherText = ['#!' + bash, 'PROFILE=\"$HOME/.mcbot-community/profiles/' + activationCode + '\"', 'RUNTIME=\"$HOME/.mcbot-community/runtime/node_modules\"', 'if [ ! -f \\"$PROFILE/bot.js\\" ]; then echo \\"Không tìm thấy bot đã lưu.\\"; exit 1; fi', 'if [ ! -d \\"$RUNTIME/mineflayer\\" ]; then echo \\"Thiếu Mineflayer. Hãy chạy lại trình cài đặt.\\"; exit 1; fi', 'export NODE_PATH=\"$RUNTIME${NODE_PATH:+:$NODE_PATH}\"', 'cd \\"$PROFILE\\" || exit 1', 'exec node bot.js \\"$@\\"', ''].join('\\n');",
-      "  fs.writeFileSync(launcher, launcherText, { flag: 'wx', mode: 0o755 });",
+      "  const launcherLines = [",
+      "    '#!' + bash,",
+      "    'PROFILE=\"$HOME/.mcbot-community/profiles/' + activationCode + '\"',",
+      "    'RUNTIME=\"$HOME/.mcbot-community/runtime/node_modules\"',",
+      "    'if [ ! -f \"$PROFILE/bot.js\" ]; then echo \"Không tìm thấy bot đã lưu.\"; exit 1; fi',",
+      "    'if [ ! -d \"$RUNTIME/mineflayer\" ]; then echo \"Thiếu Mineflayer. Hãy cài lại thư viện.\"; exit 1; fi',",
+      "    'export NODE_PATH=\"$RUNTIME\"',",
+      "    'cd \"$PROFILE\" || exit 1',",
+      "    'exec node bot.js \"$@\"',",
+      "    ''",
+      "  ].join(String.fromCharCode(10));",
+      "  fs.writeFileSync(launcher, launcherLines, { flag: 'wx', mode: 0o755 });",
       "  fs.chmodSync(launcher, 0o755);",
-      "  installedLauncher = true;",
       "  console.log('');",
       "  console.log('MCBOT đã được cài và lưu riêng thành công.');",
       "  console.log('Mã kích hoạt: ' + activationCode);",
-      "  console.log('LẦN SAU: mở Termux và nhập đúng mã trên rồi nhấn Enter.');",
+      "  console.log('LẦN SAU: mở Termux, nhập đúng mã này rồi nhấn Enter.');",
       "} catch (error) {",
       "  try { fs.rmSync(profile, { recursive: true, force: true }); } catch (_) {}",
-      "  if (installedLauncher) { try { fs.rmSync(launcher, { force: true }); } catch (_) {} }",
+      "  try { fs.rmSync(launcher, { force: true }); } catch (_) {}",
       "  console.error('Cài đặt MCBOT thất bại:', error.message);",
       "  process.exit(1);",
       "}"
     ];
-    return lines.join('\\n');
+    return lines.join(String.fromCharCode(10));
   }
 
   function buildSetupCommand() {
-    return 'node -e "eval(Buffer.from(\'' + toBase64Utf8(buildInstallerSource()) + '\', \'base64\').toString(\'utf8\'))"';
+    const encoded = toBase64Utf8(buildInstallerSource());
+    return "node -e \"eval(Buffer.from('" + encoded + "', 'base64').toString('utf8'))\"";
   }
 
   async function copyText(value, successMessage) {
@@ -160,7 +170,7 @@
 
   document.getElementById('copyActivation').addEventListener('click', () => {
     if (!currentActivationCode) return;
-    copyText(currentActivationCode, 'Đã sao chép mã kích hoạt. Lần sau nhập mã này trực tiếp vào Termux.');
+    copyText(currentActivationCode, 'Đã sao chép mã chạy bot. Lần sau chỉ cần nhập mã này vào Termux.');
   });
 
   form.addEventListener('submit', event => {
@@ -186,7 +196,7 @@
     if (!validHost(data.host)) missing.push('host phải là domain, IPv4 hoặc IPv6 hợp lệ');
     if (!/^[A-Za-z0-9_]{3,16}$/.test(data.username)) missing.push('tên bot 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
     if (!/^[A-Za-z0-9_]{3,16}$/.test(data.ownerName)) missing.push('tên chủ 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
-    if (/\\s/.test(data.serverPassword)) missing.push('mật khẩu không được chứa khoảng trắng');
+    if (/\s/.test(data.serverPassword)) missing.push('mật khẩu không được chứa khoảng trắng');
     if (data.serverPassword.length > 100) missing.push('mật khẩu tối đa 100 ký tự');
 
     if (missing.length) {
@@ -219,7 +229,7 @@
     activationCodeOutput.textContent = currentActivationCode;
     codeOutput.value = BOT_TEMPLATE.replace(marker, JSON.stringify(payload, null, 2));
     result.classList.add('show');
-    message.textContent = 'Đã tạo bot riêng. Sao chép lệnh cài đặt một lần; giữ lại mã kích hoạt để dùng về sau.';
+    message.textContent = 'Đã tạo bot riêng. Cài một lần bằng lệnh Termux; lần sau chỉ nhập mã kích hoạt.';
     message.classList.add('ok');
   });
 
