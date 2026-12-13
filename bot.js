@@ -23,7 +23,7 @@ if (!config || typeof config !== 'object' || Array.isArray(config)) {
   process.exit(1);
 }
 
-const required = ['host', 'port', 'username', 'serverPassword', 'ownerName'];
+const required = ['host', 'port', 'username', 'ownerName'];
 const missing = required.filter(key => config[key] === undefined || String(config[key]).trim() === '');
 if (missing.length) {
   console.error('[MCBOT] Thiếu cấu hình:', missing.join(', '));
@@ -33,15 +33,15 @@ if (!Number.isInteger(Number(config.port)) || Number(config.port) < 1 || Number(
   console.error('[MCBOT] Port phải nằm trong khoảng 1–65535.');
   process.exit(1);
 }
-if (String(config.serverPassword).length === 0 || /\s/.test(String(config.serverPassword))) {
-  console.error('[MCBOT] Mật khẩu /login phải là một từ, không chứa khoảng trắng.');
+const PASSWORD = String(config.serverPassword ?? '');
+if ((PASSWORD && /\s/.test(PASSWORD)) || PASSWORD.length > 100) {
+  console.error('[MCBOT] Mật khẩu /login không được chứa khoảng trắng và tối đa 100 ký tự.');
   process.exit(1);
 }
 
 const HOST = String(config.host).trim();
 const PORT = Number(config.port);
 const USERNAME = String(config.username).trim();
-const PASSWORD = String(config.serverPassword);
 const OWNER_NAME = String(config.ownerName).trim();
 const OWNER = OWNER_NAME.toLowerCase();
 const validMinecraftName = /^[A-Za-z0-9_]{3,16}$/;
@@ -131,6 +131,10 @@ function handleAuthMessage(message) {
 
   if (looksRegister && !authCommandsSent.has('register')) {
     authPromptSeen = true;
+    if (!PASSWORD) {
+      console.log('[MCBOT] Server yêu cầu /register nhưng chưa có mật khẩu trong config.json. Điền serverPassword rồi khởi động lại bot.');
+      return;
+    }
     console.log('[MCBOT] Server yêu cầu đăng ký. Đang gửi /register (không in mật khẩu ra log).');
     if (sendChatSafely(`/register ${PASSWORD} ${PASSWORD}`)) authCommandsSent.add('register');
     else console.log('[MCBOT] Chưa gửi được /register; chờ prompt tiếp theo để thử lại.');
@@ -138,6 +142,10 @@ function handleAuthMessage(message) {
   }
   if (looksLogin && !authCommandsSent.has('login')) {
     authPromptSeen = true;
+    if (!PASSWORD) {
+      console.log('[MCBOT] Server yêu cầu /login nhưng chưa có mật khẩu trong config.json. Điền serverPassword rồi khởi động lại bot.');
+      return;
+    }
     console.log('[MCBOT] Server yêu cầu đăng nhập. Đang gửi /login (không in mật khẩu ra log).');
     if (sendChatSafely(`/login ${PASSWORD}`)) authCommandsSent.add('login');
     else console.log('[MCBOT] Chưa gửi được /login; chờ prompt tiếp theo để thử lại.');
