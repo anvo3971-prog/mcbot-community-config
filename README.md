@@ -19,8 +19,11 @@ Minecraft Java multi-server bot generator. The web page creates a local `config.
 
 ```sh
 npm install
+npm run check
 npm start
 ```
+
+The `check` command parses `bot.js` for JavaScript syntax errors. It does not replace testing against your actual server.
 
 ## Owner commands
 
@@ -36,6 +39,6 @@ The bot does not guess GUI buttons. If it cannot identify a unique menu choice, 
 ## Notes and limitations
 
 - The bot currently does not auto-reconnect after disconnecting. Check the terminal reason before running `npm start` again.
-- Server menus differ. Auto-spawn and TPA confirmation may need adjustment for a specific server's menu items.
-- Do not share `config.json`, screenshots containing its contents, or your server password.
+- Server menus differ. Auto-spawn recognizes Survival/Sinh ton and may follow a next menu only when another supported item is recognized. It will not guess unknown world/mode buttons. TPA acceptance currently recognizes a unique green/lime stained-glass item; servers using another icon need a server-specific mapping.
+- `.gitignore` excludes `config.json` and `node_modules/`. Keep `config.json` private and do not share screenshots containing its contents or your server password.
 - The generator validates inputs in the browser; `bot.js` validates them again before connecting.
