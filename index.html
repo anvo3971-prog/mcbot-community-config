@@ -23,7 +23,7 @@
           <div class="field full"><label for="host">IP / Host server <span class="req">*</span></label><input id="host" name="host" placeholder="play.example.com" autocomplete="off" required /></div>
           <div class="field"><label for="port">Port server <span class="req">*</span></label><input id="port" name="port" type="number" inputmode="numeric" min="1" max="65535" placeholder="25565" required /></div>
           <div class="field"><label for="username">Tên bot <span class="req">*</span></label><input id="username" name="username" maxlength="16" placeholder="MyBot" autocomplete="off" required /></div>
-          <div class="field full"><label for="serverPassword">Mật khẩu server (/login) <span class="req">*</span></label><input id="serverPassword" name="serverPassword" type="password" placeholder="Mật khẩu đăng nhập server" autocomplete="new-password" required /><span class="hint">Không phải mật khẩu Microsoft. Không dùng mật khẩu quan trọng ở nơi khác.</span></div>
+          <div class="field full"><label for="serverPassword">Mật khẩu server (/login, nếu cần)</label><input id="serverPassword" name="serverPassword" type="password" maxlength="100" placeholder="Để trống nếu server không dùng /login" autocomplete="new-password" /><span class="hint">Chỉ dùng mật khẩu riêng của server, không phải mật khẩu Microsoft. Tối đa 100 ký tự; không dùng mật khẩu quan trọng ở nơi khác.</span></div>
           <div class="field full"><label for="ownerName">Tên chủ trong game <span class="req">*</span></label><input id="ownerName" name="ownerName" maxlength="16" placeholder="abcd123" autocomplete="off" required /><span class="hint">Bot chỉ nhận lệnh <b>treo</b> từ đúng tên người chơi này.</span></div>
         </div>
         <div class="actions"><button class="btn primary" type="submit">HOÀN TẤT · TẢI CONFIG</button><button class="btn secondary" type="reset">XÓA FORM</button></div>
@@ -67,7 +67,6 @@
     if (!data.host) missing.push('IP server');
     if (!form.port.value || !Number.isInteger(data.port) || data.port < 1 || data.port > 65535) missing.push('port hợp lệ');
     if (!data.username) missing.push('tên bot');
-    if (!data.serverPassword.trim()) missing.push('mật khẩu server');
     if (!data.ownerName) missing.push('tên chủ');
     if (!validHost(data.host)) missing.push('host phải là domain, IPv4 hoặc IPv6 hợp lệ');
     if (!/^[A-Za-z0-9_]{3,16}$/.test(data.username)) missing.push('tên bot 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
