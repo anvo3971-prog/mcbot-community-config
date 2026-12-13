@@ -89,6 +89,7 @@ function logWindow(window, label = 'GUI') {
 
 let bot;
 let authPromptSeen = false;
+let authConfirmed = false;
 const authCommandsSent = new Set();
 let lobbyStarted = false;
 let activeFlow = null; // null | 'spawn' | 'tpa'
@@ -135,6 +136,7 @@ function handleAuthMessage(message) {
   }
 
   if (/logged in|login successful|dang nhap thanh cong|dang ky thanh cong|successfully registered|you are now registered|da dang nhap/.test(text)) {
+    authConfirmed = true;
     startLobbyOnce('server xác nhận xác thực');
   }
 }
@@ -377,7 +379,13 @@ bot = mineflayer.createBot({
 
 bot.on('spawn', () => {
   console.log(`[MCBOT] Đã spawn vào server ${HOST}:${PORT} bằng tên ${USERNAME}.`);
-  if (!authPromptSeen) setTimeout(() => startLobbyOnce('server không yêu cầu /login rõ ràng'), 6500);
+  if (authConfirmed) {
+    startLobbyOnce('đã xác thực trước khi spawn');
+  } else if (!authPromptSeen) {
+    setTimeout(() => {
+      if (!authPromptSeen || authConfirmed) startLobbyOnce('server không yêu cầu /login rõ ràng');
+    }, 6500);
+  }
 });
 
 bot.on('messagestr', message => {
