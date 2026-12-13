@@ -33,14 +33,15 @@
           <strong>Đã tạo toàn bộ mã bot.js!</strong>
           <div class="hint">Đây là mã bot hoàn chỉnh, cấu hình bạn nhập đã được chèn trực tiếp vào đầu file.</div>
           <div class="actions result-actions">
-            <button class="btn primary" id="copyCode" type="button">SAO CHÉP CODE</button>
-            <button class="btn secondary" id="downloadCode" type="button">TẢI bot.js</button>
+            <button class="btn primary" id="copyCode" type="button">SAO CHÉP CODE BOT</button>
+            <button class="btn secondary" id="copyTermux" type="button">SAO CHÉP LỆNH TERMUX</button>
           </div>
-          <label for="codeOutput">Mã nguồn bot đã tạo</label>
+          <label for="codeOutput">Mã nguồn bot.js đã tạo</label>
           <textarea id="codeOutput" class="code-output" readonly spellcheck="false"></textarea>
+          <div class="hint">Nút lệnh Termux sẽ ghi mã này thành bot.js trong thư mục hiện tại, sau đó cài thư viện, kiểm tra cú pháp và khởi chạy bot.</div>
         </div>
       </form>
-      <div class="steps"><b>Cách chạy code đã tạo:</b><br>1. Tải ZIP bộ MCBOT Community và giải nén.<br>2. Tải <code>bot.js</code> từ khung code bên trên, chép đè file <code>bot.js</code> trong thư mục đó.<br>3. Mở Termux tại thư mục bot, chạy <code>npm install</code>.<br>4. Kiểm tra bằng <code>npm run check</code>, rồi chạy <code>npm start</code>.</div>
+      <div class="steps"><b>Cách chạy code đã tạo:</b><br>1. Tải ZIP bộ MCBOT Community và giải nén.<br>2. Mở Termux và chuyển vào thư mục dự án đã giải nén bằng lệnh <code>cd</code>.<br>3. Nhấn <code>SAO CHÉP LỆNH TERMUX</code> rồi dán lệnh vào Termux. Lệnh sẽ ghi đè <code>bot.js</code>, cài thư viện, kiểm tra cú pháp và chạy bot.<br>4. Những lần sau chỉ cần mở đúng thư mục và chạy <code>npm start</code>.</div>
     </section>
     <div class="footer">MCBOT Community · Community-made project · Không liên kết với Mojang/Microsoft</div>
   </main>
@@ -66,17 +67,24 @@
     );
   };
 
-  function downloadGeneratedCode() {
+  function buildTermuxCommand() {
+    const bytes = new TextEncoder().encode(codeOutput.value);
+    let binary = '';
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    const encoded = btoa(binary);
+    return `node -e "require('node:fs').writeFileSync('bot.js', Buffer.from('${encoded}', 'base64'))" && npm install && npm run check && npm start`;
+  }
+
+  async function copyTermuxCommand() {
     if (!codeOutput.value) return;
-    const blob = new Blob([codeOutput.value], {type:'text/javascript;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'bot.js';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const command = buildTermuxCommand();
+    try {
+      await navigator.clipboard.writeText(command);
+      message.textContent = 'Đã sao chép lệnh Termux: ghi bot.js, cài thư viện, kiểm tra và chạy.';
+    } catch (_) {
+      message.textContent = 'Không tự sao chép được lệnh. Hãy cho phép clipboard rồi thử lại.';
+    }
+    message.classList.add('ok');
   }
 
   async function copyGeneratedCode() {
@@ -96,7 +104,7 @@
   }
 
   document.getElementById('copyCode').addEventListener('click', copyGeneratedCode);
-  document.getElementById('downloadCode').addEventListener('click', downloadGeneratedCode);
+  document.getElementById('copyTermux').addEventListener('click', copyTermuxCommand);
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
