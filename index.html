@@ -9,7 +9,7 @@
     :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2d;--panel2:#18263a;--line:#2a3b53;--text:#eef4ff;--muted:#9cafc8;--accent:#5ee0a0;--accent2:#2bbf83;--danger:#ff8585}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 10% -10%,#183450 0%,transparent 60%),var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh;padding:28px 16px}
     .wrap{max-width:680px;margin:auto}.brand{display:flex;align-items:center;gap:13px;margin:10px 0 22px}.logo{width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,#70f0ae,#168b67);display:grid;place-items:center;color:#06180f;font-size:27px;font-weight:900;box-shadow:0 8px 30px #31d69233}.brand h1{font-size:clamp(22px,5vw,30px);margin:0;letter-spacing:.04em}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
-    .card{background:linear-gradient(180deg,#152236,#101a29);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 70px #0005}.intro{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:650;font-size:13px;color:#dce8f8}.hint{font-size:12px;color:var(--muted);margin-top:-3px}input{width:100%;background:#0b1422;border:1px solid #31455f;border-radius:12px;padding:13px 14px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5ee0a022}input::placeholder{color:#647995}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font:inherit;cursor:pointer}.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#052014;flex:1}.secondary{background:#24364d;color:#eaf3ff}.primary:active,.secondary:active{transform:translateY(1px)}.message{min-height:25px;margin:12px 2px 0;font-size:13px;color:var(--danger)}.message.ok{color:var(--accent)}.privacy{margin:12px 2px 0;padding:12px 14px;border:1px solid #315746;background:#10271f;border-radius:12px;color:#b8e8d1;font-size:12px}.result{display:none;margin-top:16px;padding:15px;border:1px solid #315746;background:#10271f;border-radius:14px}.result.show{display:block}.result strong{color:var(--accent)}.steps{margin-top:20px;color:var(--muted);font-size:13px}.steps code{color:#d7f9e7;background:#1b3040;padding:2px 5px;border-radius:5px}.footer{text-align:center;color:#6f829d;font-size:12px;margin:18px 0}.req{color:var(--accent)}
+    .card{background:linear-gradient(180deg,#152236,#101a29);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 70px #0005}.intro{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:650;font-size:13px;color:#dce8f8}.hint{font-size:12px;color:var(--muted);margin-top:-3px}input{width:100%;background:#0b1422;border:1px solid #31455f;border-radius:12px;padding:13px 14px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5ee0a022}input::placeholder{color:#647995}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font:inherit;cursor:pointer}.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#052014;flex:1}.secondary{background:#24364d;color:#eaf3ff}.primary:active,.secondary:active{transform:translateY(1px)}.message{min-height:25px;margin:12px 2px 0;font-size:13px;color:var(--danger)}.message.ok{color:var(--accent)}.privacy{margin:12px 2px 0;padding:12px 14px;border:1px solid #315746;background:#10271f;border-radius:12px;color:#b8e8d1;font-size:12px}.result{display:none;margin-top:16px;padding:15px;border:1px solid #315746;background:#10271f;border-radius:14px}.result.show{display:block}.result strong{color:var(--accent)}.code-output{display:block;width:100%;min-height:380px;margin-top:12px;padding:13px;background:#07101c;border:1px solid #31455f;border-radius:12px;color:#d7f9e7;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;white-space:pre;overflow:auto}.result-actions{margin:12px 0}.steps{margin-top:20px;color:var(--muted);font-size:13px}.steps code{color:#d7f9e7;background:#1b3040;padding:2px 5px;border-radius:5px}.footer{text-align:center;color:#6f829d;font-size:12px;margin:18px 0}.req{color:var(--accent)}
     @media(max-width:520px){body{padding:16px 11px}.card{padding:17px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .primary{flex-basis:100%}}
   </style>
 </head>
@@ -17,7 +17,7 @@
   <main class="wrap">
     <header class="brand"><div class="logo">M</div><div><h1>MCBOT COMMUNITY</h1><p>JAVA EDITION · MULTI-SERVER CONFIG GENERATOR</p></div></header>
     <section class="card">
-      <p class="intro">Điền thông tin riêng của bạn. Trang sẽ tạo file <b>config.json</b> để bộ bot chung đọc khi khởi chạy.</p>
+      <p class="intro">Điền thông tin server và tài khoản bot. Nhấn hoàn tất để tạo <b>toàn bộ mã bot.js</b> đã được điền sẵn cấu hình.</p>
       <form id="configForm" novalidate>
         <div class="grid">
           <div class="field full"><label for="host">IP / Host server <span class="req">*</span></label><input id="host" name="host" placeholder="play.example.com" autocomplete="off" required /></div>
@@ -26,12 +26,21 @@
           <div class="field full"><label for="serverPassword">Mật khẩu server (/login, nếu cần)</label><input id="serverPassword" name="serverPassword" type="password" maxlength="100" placeholder="Để trống nếu server không dùng /login" autocomplete="new-password" /><span class="hint">Chỉ dùng mật khẩu riêng của server, không phải mật khẩu Microsoft. Tối đa 100 ký tự; không dùng mật khẩu quan trọng ở nơi khác.</span></div>
           <div class="field full"><label for="ownerName">Tên chủ trong game <span class="req">*</span></label><input id="ownerName" name="ownerName" maxlength="16" placeholder="abcd123" autocomplete="off" required /><span class="hint">Bot chỉ nhận lệnh <b>treo</b> từ đúng tên người chơi này.</span></div>
         </div>
-        <div class="actions"><button class="btn primary" type="submit">HOÀN TẤT · TẢI CONFIG</button><button class="btn secondary" type="reset">XÓA FORM</button></div>
+        <div class="actions"><button class="btn primary" type="submit">HOÀN TẤT · TẠO CODE</button><button class="btn secondary" type="reset">XÓA FORM</button></div>
         <div id="message" class="message" role="status" aria-live="polite"></div>
-        <div class="privacy">🔒 Riêng tư: dữ liệu được xử lý ngay trong trình duyệt và tải thẳng về máy. Trang này không gửi thông tin lên máy chủ.</div>
-        <div id="result" class="result"><strong>Đã tạo config.json!</strong><div class="hint">Đặt file cạnh bot.js trong thư mục MCBOT Community. Không gửi file này lên Discord vì có mật khẩu server.</div></div>
+        <div class="privacy">🔒 Riêng tư: dữ liệu được ghép vào mã ngay trong trình duyệt. Trang không gửi thông tin lên máy chủ. Mã tạo ra có thể chứa mật khẩu server, đừng chia sẻ công khai.</div>
+        <div id="result" class="result">
+          <strong>Đã tạo toàn bộ mã bot.js!</strong>
+          <div class="hint">Đây là mã bot hoàn chỉnh, cấu hình bạn nhập đã được chèn trực tiếp vào đầu file.</div>
+          <div class="actions result-actions">
+            <button class="btn primary" id="copyCode" type="button">SAO CHÉP CODE</button>
+            <button class="btn secondary" id="downloadCode" type="button">TẢI bot.js</button>
+          </div>
+          <label for="codeOutput">Mã nguồn bot đã tạo</label>
+          <textarea id="codeOutput" class="code-output" readonly spellcheck="false"></textarea>
+        </div>
       </form>
-      <div class="steps"><b>Sau khi tải cấu hình:</b><br>1. Giải nén bộ MCBOT Community.<br>2. Đặt <code>config.json</code> cạnh <code>bot.js</code>.<br>3. Cài thư viện bằng <code>npm install</code>.<br>4. Chạy <code>npm start</code>.</div>
+      <div class="steps"><b>Cách chạy code đã tạo:</b><br>1. Tải ZIP bộ MCBOT Community và giải nén.<br>2. Tải <code>bot.js</code> từ khung code bên trên, chép đè file <code>bot.js</code> trong thư mục đó.<br>3. Mở Termux tại thư mục bot, chạy <code>npm install</code>.<br>4. Kiểm tra bằng <code>npm run check</code>, rồi chạy <code>npm start</code>.</div>
     </section>
     <div class="footer">MCBOT Community · Community-made project · Không liên kết với Mojang/Microsoft</div>
   </main>
@@ -39,13 +48,15 @@
   const form = document.getElementById('configForm');
   const message = document.getElementById('message');
   const result = document.getElementById('result');
+  const codeOutput = document.getElementById('codeOutput');
   const clean = value => String(value || '').trim();
+
   const validHost = host => {
     if (host.includes(':')) {
       try { return new URL(`http://[${host}]/`).hostname.length > 0; }
       catch (_) { return false; }
     }
-    if (/^\d+(?:\.\d+){3}$/.test(host)) {
+    if (/^\\d+(?:\\.\\d+){3}$/.test(host)) {
       const parts = host.split('.').map(Number);
       return parts.every(part => Number.isInteger(part) && part >= 0 && part <= 255);
     }
@@ -53,9 +64,45 @@
       label.length >= 1 && label.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
     );
   };
-  form.addEventListener('submit', event => {
+
+  function downloadGeneratedCode() {
+    if (!codeOutput.value) return;
+    const blob = new Blob([codeOutput.value], {type:'text/javascript;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'bot.js';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function copyGeneratedCode() {
+    if (!codeOutput.value) return;
+    try {
+      await navigator.clipboard.writeText(codeOutput.value);
+      message.textContent = 'Đã sao chép toàn bộ mã bot.js.';
+    } catch (_) {
+      codeOutput.focus();
+      codeOutput.select();
+      const copied = document.execCommand('copy');
+      message.textContent = copied
+        ? 'Đã sao chép toàn bộ mã bot.js.'
+        : 'Không tự sao chép được. Chạm giữ trong khung code rồi chọn Sao chép.';
+    }
+    message.classList.add('ok');
+  }
+
+  document.getElementById('copyCode').addEventListener('click', copyGeneratedCode);
+  document.getElementById('downloadCode').addEventListener('click', downloadGeneratedCode);
+
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     result.classList.remove('show');
+    codeOutput.value = '';
+    message.classList.remove('ok');
+
     const data = {
       host: clean(form.host.value),
       port: Number(form.port.value),
@@ -63,6 +110,7 @@
       serverPassword: String(form.serverPassword.value || ''),
       ownerName: clean(form.ownerName.value)
     };
+
     const missing = [];
     if (!data.host) missing.push('IP server');
     if (!form.port.value || !Number.isInteger(data.port) || data.port < 1 || data.port > 65535) missing.push('port hợp lệ');
@@ -71,12 +119,14 @@
     if (!validHost(data.host)) missing.push('host phải là domain, IPv4 hoặc IPv6 hợp lệ');
     if (!/^[A-Za-z0-9_]{3,16}$/.test(data.username)) missing.push('tên bot 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
     if (!/^[A-Za-z0-9_]{3,16}$/.test(data.ownerName)) missing.push('tên chủ 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
-    if (/\s/.test(data.serverPassword)) missing.push('mật khẩu không được chứa khoảng trắng');
+    if (/\\s/.test(data.serverPassword)) missing.push('mật khẩu không được chứa khoảng trắng');
+    if (data.serverPassword.length > 100) missing.push('mật khẩu tối đa 100 ký tự');
+
     if (missing.length) {
       message.textContent = 'Vui lòng nhập đúng và đủ thông tin: ' + missing.join(', ') + '.';
-      message.classList.remove('ok');
       return;
     }
+
     const payload = {
       host: data.host,
       port: data.port,
@@ -86,23 +136,30 @@
       version: false,
       auth: 'offline'
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], {type:'application/json'});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'config.json';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    message.textContent = 'Đủ thông tin. Đã tạo và tải config.json.';
-    message.classList.add('ok');
-    result.classList.add('show');
+
+    try {
+      message.textContent = 'Đang tạo mã bot.js...';
+      const response = await fetch('./bot.template.js', {cache:'no-store'});
+      if (!response.ok) throw new Error('Không tải được mẫu bot (HTTP ' + response.status + ').');
+      const template = await response.text();
+      const marker = '/*__MCBOT_CONFIG__*/';
+      if (template.split(marker).length !== 2) throw new Error('Mẫu bot không hợp lệ hoặc thiếu vị trí chèn cấu hình.');
+
+      codeOutput.value = template.replace(marker, JSON.stringify(payload, null, 2));
+      result.classList.add('show');
+      message.textContent = 'Đã tạo toàn bộ mã bot.js. Sao chép hoặc tải file ở khung bên dưới.';
+      message.classList.add('ok');
+    } catch (error) {
+      message.textContent = 'Không tạo được code: ' + error.message + ' Hãy tải lại trang và thử lại.';
+      message.classList.remove('ok');
+    }
   });
+
   form.addEventListener('reset', () => {
     message.textContent = '';
     message.classList.remove('ok');
     result.classList.remove('show');
+    codeOutput.value = '';
   });
 </script>
 </body>
