@@ -23,6 +23,7 @@
     .portal-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 22px}
     .portal-tabs button{min-height:62px;border:1px solid #426b47;border-radius:13px;padding:14px 10px;background:#14271a;color:#c4d9c3;font-size:clamp(13px,2vw,16px);font-weight:900;letter-spacing:.04em;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
     .portal-tabs button.active{background:linear-gradient(135deg,#a4ed78,#4fbd60);border-color:#a4ed78;color:#102414;box-shadow:0 7px 22px #79db6540}.portal-tabs button:active,.portal-submit:active,.portal-secondary:active{transform:translateY(1px)}
+    .music-card{margin:-5px 0 22px;padding:14px;border:1px solid #345b3b;border-radius:15px;background:linear-gradient(135deg,#12271a,#0d1c14);display:grid;gap:10px}.music-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.music-title{font-weight:900;color:#dff5d9;letter-spacing:.04em}.music-subtitle{font-size:12px;color:#9fba9e}.music-button{min-height:42px;border:1px solid #5b9458;border-radius:10px;padding:9px 15px;background:#24472b;color:#e8ffe4;font-weight:850;cursor:pointer}.music-frame{width:100%;height:170px;border:0;border-radius:10px;background:#080d0a}.music-frame-wrap:empty{display:none}
     .portal-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.portal-field{display:flex;flex-direction:column;gap:7px}.portal-field.full{grid-column:1/-1}.portal-field label{font-size:12px;color:#cfe2ce;font-weight:850;letter-spacing:.04em}.portal-field input{min-height:52px;padding:14px;border-radius:11px}
     .portal-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.portal-submit,.portal-secondary{min-height:58px;border-radius:12px;padding:15px 18px;font-size:15px;font-weight:950;letter-spacing:.035em;cursor:pointer}
     .portal-submit{border:0;background:linear-gradient(135deg,#a4ed78,#4fbd60);color:#102414;box-shadow:0 8px 24px #5cbf5540}.portal-secondary{border:1px solid #3b6041;background:#203a26;color:#dff0dc}
@@ -67,6 +68,13 @@
         <button type="button" class="active" data-account-mode="login">ĐĂNG NHẬP</button>
         <button type="button" data-account-mode="register">ĐĂNG KÝ</button>
         <button type="button" data-account-mode="admin">ADMIN</button>
+      </div>
+      <div class="music-card" id="minecraftMusicCard">
+        <div class="music-top">
+          <div><div class="music-title">♫ MINECRAFT CHILL RADIO</div><div class="music-subtitle">C418 · Sweden → Subwoofer Lullaby → Mice on Venus → Aria Math</div></div>
+          <button type="button" class="music-button" id="minecraftMusicToggle">BẬT NHẠC</button>
+        </div>
+        <div class="music-frame-wrap" id="minecraftMusicPlayer"></div>
       </div>
       <form id="accountPreviewForm" novalidate>
         <div class="portal-form-grid">
@@ -329,8 +337,20 @@
 <script>
 (function(){
  const tabs=[...document.querySelectorAll('[data-account-mode]')], reg=document.getElementById('accountRegisterFields'), admin=document.getElementById('accountAdminFields'), loginOtp=document.getElementById('accountLoginOtpField'), loginPassword=document.getElementById('accountLoginPasswordField'), email=document.getElementById('accountEmail'), submit=document.getElementById('accountSubmit'), note=document.getElementById('accountPreviewNote');
+ const musicCard=document.getElementById('minecraftMusicCard'), musicPlayer=document.getElementById('minecraftMusicPlayer'), musicButton=document.getElementById('minecraftMusicToggle');
+ const musicPlaylist='aBkTkxKDduc,Gpd85y_iTxY,DZ47H84Bc_Q,atgjKEgSqSU';
+ function stopMusic(){musicPlayer.replaceChildren();musicButton.textContent=window.mcbotTranslate('BẬT NHẠC',window.mcbotLanguage||'vi');musicButton.setAttribute('aria-pressed','false')}
+ musicButton.addEventListener('click',()=>{
+  if(musicPlayer.firstElementChild){stopMusic();return}
+  const frame=document.createElement('iframe');
+  frame.className='music-frame';frame.title='Minecraft C418 chill soundtrack';
+  frame.src='https://www.youtube-nocookie.com/embed/aBkTkxKDduc?autoplay=1&controls=1&loop=1&playlist='+musicPlaylist+'&playsinline=1&rel=0';
+  frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
+  musicPlayer.replaceChildren(frame);
+  musicButton.textContent=window.mcbotTranslate('TẮT NHẠC',window.mcbotLanguage||'vi');musicButton.setAttribute('aria-pressed','true');
+ });
  let mode='login';
- function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));reg.classList.toggle('portal-hidden',mode!=='register');admin.classList.toggle('portal-hidden',mode!=='admin');loginOtp.classList.toggle('portal-hidden',mode!=='login');loginPassword.classList.toggle('portal-hidden',mode!=='login');email.closest('.portal-form-grid').classList.toggle('portal-hidden',mode==='admin');submit.textContent=window.mcbotTranslate(mode==='login'?'ĐĂNG NHẬP':mode==='register'?'TẠO TÀI KHOẢN':'XÁC MINH ADMIN',window.mcbotLanguage||'vi');note.classList.remove('ok');note.textContent=window.mcbotTranslate('Bản xem trước: '+(mode==='login'?'có thể chọn mật khẩu hoặc OTP':mode==='register'?'đăng ký tài khoản bằng mật khẩu và Gmail OTP':'Admin chỉ xác minh bằng OTP gửi đến Gmail quản trị')+'. Backend gửi và kiểm tra OTP chưa được kết nối.',window.mcbotLanguage||'vi')}
+ function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));reg.classList.toggle('portal-hidden',mode!=='register');admin.classList.toggle('portal-hidden',mode!=='admin');loginOtp.classList.toggle('portal-hidden',mode!=='login');loginPassword.classList.toggle('portal-hidden',mode!=='login');email.closest('.portal-form-grid').classList.toggle('portal-hidden',mode==='admin');musicCard.classList.toggle('portal-hidden',mode==='admin');if(mode==='admin')stopMusic();submit.textContent=window.mcbotTranslate(mode==='login'?'ĐĂNG NHẬP':mode==='register'?'TẠO TÀI KHOẢN':'XÁC MINH ADMIN',window.mcbotLanguage||'vi');note.classList.remove('ok');note.textContent=window.mcbotTranslate('Bản xem trước: '+(mode==='login'?'có thể chọn mật khẩu hoặc OTP':mode==='register'?'đăng ký tài khoản bằng mật khẩu và Gmail OTP':'Admin chỉ xác minh bằng OTP gửi đến Gmail quản trị')+'. Backend gửi và kiểm tra OTP chưa được kết nối.',window.mcbotLanguage||'vi')}
  tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
  function otpDemo(target){note.classList.remove('ok');note.textContent=window.mcbotTranslate('Đã thiết kế nút gửi OTP cho '+target+', nhưng website chưa có backend/email service nên hiện tại chưa thể gửi thư thật.',window.mcbotLanguage||'vi')}
  document.getElementById('requestLoginOtp').addEventListener('click',()=>otpDemo(email.value||'Gmail tài khoản'));
@@ -350,6 +370,8 @@
  const langButtons=[...document.querySelectorAll('[data-lang]')];
  const pairs=[
  ['✦ MINECRAFT COMMUNITY CONTROL','✦ ĐIỀU KHIỂN CỘNG ĐỒNG MINECRAFT'],
+ ['♫ MINECRAFT CHILL RADIO','♫ MINECRAFT CHILL RADIO'],['C418 · Sweden → Subwoofer Lullaby → Mice on Venus → Aria Math','C418 · Sweden → Subwoofer Lullaby → Mice on Venus → Aria Math'],
+ ['BẬT NHẠC','PLAY MUSIC'],['TẮT NHẠC','STOP MUSIC'],
  ['JAVA EDITION · BỘ TẠO CẤU HÌNH ĐA MÁY CHỦ','JAVA EDITION · MULTI-SERVER CONFIG GENERATOR'],
  ['BOT CONFIG GENERATOR','BỘ TẠO CẤU HÌNH BOT'],['Community-made project','Dự án do cộng đồng tạo'],
  ['Gmail tài khoản','Account email'],['Gmail đăng ký','Registration email'],
