@@ -20,6 +20,8 @@
           <div class="portal-field full"><label for="accountDisplayName">TÊN HIỂN THỊ</label><input id="accountDisplayName" placeholder="Tên thành viên"></div>
           <div class="portal-field"><label for="accountDiscord">DISCORD USERNAME</label><input id="accountDiscord" placeholder="Tên Discord"></div>
           <div class="portal-field"><label for="accountDiscordId">DISCORD USER ID</label><input id="accountDiscordId" placeholder="Discord User ID"></div>
+          <div class="portal-field"><label for="accountRegisterOtp">GMAIL OTP</label><input id="accountRegisterOtp" inputmode="numeric" maxlength="8" placeholder="Mã xác minh Gmail"></div>
+          <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestEmailOtp">GỬI MÃ OTP</button></div>
         </div>
         <div class="portal-form-grid">
           <div class="portal-field full"><label for="accountEmail">GMAIL</label><input id="accountEmail" type="email" placeholder="you@gmail.com" autocomplete="email"></div>
@@ -277,6 +279,7 @@ OMMUNITY</p></div></div><span style="font-size:11px;color:#a4ed78;border:1px sol
  let mode='login';
  function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));reg.classList.toggle('portal-hidden',mode!=='register');admin.classList.toggle('portal-hidden',mode!=='admin');submit.textContent=mode==='login'?'ĐĂNG NHẬP':mode==='register'?'TẠO TÀI KHOẢN':'XÁC MINH ADMIN';note.classList.remove('ok');note.textContent='Giao diện xem trước: '+(mode==='login'?'đăng nhập':mode==='register'?'đăng ký và xác minh Gmail':'xác minh Admin')+' chưa được kết nối backend.'}
  tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
+ document.getElementById('requestEmailOtp').addEventListener('click',()=>{note.classList.remove('ok');note.textContent='Nút gửi OTP chỉ là giao diện demo. Chưa có dịch vụ email/backend nên chưa gửi thư.'});
  document.getElementById('accountPreviewForm').addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');note.textContent='Đây mới là giao diện. Chưa có backend nên không tạo tài khoản, không đăng nhập và không gửi OTP.'});
  const portal=document.getElementById('accountPortal'), generator=document.getElementById('generatorPanel');
  document.getElementById('openGenerator').addEventListener('click',()=>{portal.style.display='none';generator.style.display='block';generator.scrollIntoView({behavior:'smooth',block:'start'})});
