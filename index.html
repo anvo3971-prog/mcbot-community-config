@@ -344,8 +344,12 @@
   if(musicPlayer.firstElementChild){stopMusic();return}
   const frame=document.createElement('iframe');
   frame.className='music-frame';frame.title='Minecraft C418 chill soundtrack';
-  frame.src='https://www.youtube-nocookie.com/embed/aBkTkxKDduc?autoplay=1&controls=1&loop=1&playlist='+musicPlaylist+'&playsinline=1&rel=0';
+  frame.src='https://www.youtube-nocookie.com/embed/aBkTkxKDduc?autoplay=1&controls=1&loop=1&playlist='+musicPlaylist+'&playsinline=1&rel=0&enablejsapi=1';
   frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
+  frame.addEventListener('load',()=>{
+   const setMaxVolume=()=>{try{frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[100]}),'https://www.youtube-nocookie.com')}catch(_){}};
+   setMaxVolume();setTimeout(setMaxVolume,700);setTimeout(setMaxVolume,1800);
+  },{once:true});
   musicPlayer.replaceChildren(frame);
   musicButton.textContent=window.mcbotTranslate('TẮT NHẠC',window.mcbotLanguage||'vi');musicButton.setAttribute('aria-pressed','true');
  });
