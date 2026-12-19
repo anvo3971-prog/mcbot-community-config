@@ -45,18 +45,26 @@
         <button type="button" data-account-mode="admin">ADMIN</button>
       </div>
       <form id="accountPreviewForm" novalidate>
-        <div id="accountRegisterFields" class="portal-form-grid portal-hidden">
-          <div class="portal-field full"><label for="accountDisplayName">TÊN HIỂN THỊ</label><input id="accountDisplayName" placeholder="Tên thành viên" autocomplete="username"></div>
-                    <div class="portal-field"><label for="accountDiscordId">DISCORD USER ID</label><input id="accountDiscordId" inputmode="numeric" placeholder="Discord User ID"></div>
-          <div class="portal-field"><label for="accountRegisterOtp">GMAIL OTP</label><input id="accountRegisterOtp" inputmode="numeric" maxlength="8" placeholder="Mã xác minh Gmail"></div>
+        <div class="portal-form-grid">
+          <div class="portal-field full"><label for="accountEmail">GMAIL / TÊN TÀI KHOẢN</label><input id="accountEmail" type="text" value="anvo3971@gmail.com" placeholder="Gmail hoặc tên tài khoản" autocomplete="username"></div>
+          <div id="accountLoginPasswordField" class="portal-field full"><label for="accountPassword">MẬT KHẨU TÀI KHOẢN</label><input id="accountPassword" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password"></div>
+        </div>
+        <div id="accountLoginOtpField" class="portal-form-grid" style="margin-top:15px">
+          <div class="portal-field"><label for="accountLoginOtp">ĐĂNG NHẬP BẰNG OTP · 8 SỐ</label><input id="accountLoginOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP" autocomplete="one-time-code"></div>
+          <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestLoginOtp">GỬI MÃ OTP</button></div>
+        </div>
+        <div id="accountRegisterFields" class="portal-form-grid portal-hidden" style="margin-top:15px">
+          <div class="portal-field full"><label for="accountDisplayName">TÊN HIỂN THỊ</label><input id="accountDisplayName" placeholder="Tên thành viên" autocomplete="nickname"></div>
+          <div class="portal-field full"><label for="accountDiscordId">DISCORD USER ID</label><input id="accountDiscordId" inputmode="numeric" placeholder="Discord User ID"></div>
+          <div class="portal-field"><label for="accountRegisterPassword">MẬT KHẨU</label><input id="accountRegisterPassword" type="password" placeholder="Tạo mật khẩu" autocomplete="new-password"></div>
+          <div class="portal-field"><label for="accountRegisterPasswordConfirm">XÁC NHẬN MẬT KHẨU</label><input id="accountRegisterPasswordConfirm" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password"></div>
+          <div class="portal-field"><label for="accountRegisterOtp">GMAIL OTP · 8 SỐ</label><input id="accountRegisterOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP" autocomplete="one-time-code"></div>
           <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestEmailOtp">GỬI MÃ OTP</button></div>
         </div>
-        <div class="portal-form-grid">
-          <div class="portal-field full"><label for="accountEmail">GMAIL / TÊN TÀI KHOẢN</label><input id="accountEmail" type="email" value="anvo3971@gmail.com" placeholder="you@gmail.com" autocomplete="username"></div>
-          <div id="accountLoginOtpField" class="portal-field full"><label for="accountLoginOtp">GMAIL OTP 8 SỐ</label><input id="accountLoginOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP đăng nhập" autocomplete="one-time-code"></div>
-        </div>
         <div id="accountAdminFields" class="portal-form-grid portal-hidden" style="margin-top:15px">
-          <div class="portal-field full"><label for="accountOtp">GMAIL OTP 8 SỐ</label><input id="accountOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP Admin" autocomplete="one-time-code"></div>
+          <div class="portal-field"><label for="accountOtp">ADMIN OTP · 8 SỐ</label><input id="accountOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP Admin" autocomplete="one-time-code"></div>
+          <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestAdminOtp">GỬI MÃ ADMIN OTP</button></div>
+          <div class="portal-field full"><span class="hint">Mã Admin được gửi đến email quản trị đã cấu hình: anvo3971@gmail.com</span></div>
         </div>
         <div class="portal-actions">
           <button class="portal-submit" id="accountSubmit" type="submit">ĐĂNG NHẬP</button>
@@ -296,12 +304,15 @@
 </script>
 <script>
 (function(){
- const tabs=[...document.querySelectorAll('[data-account-mode]')], reg=document.getElementById('accountRegisterFields'), admin=document.getElementById('accountAdminFields'), loginOtp=document.getElementById('accountLoginOtpField'), submit=document.getElementById('accountSubmit'), note=document.getElementById('accountPreviewNote');
+ const tabs=[...document.querySelectorAll('[data-account-mode]')], reg=document.getElementById('accountRegisterFields'), admin=document.getElementById('accountAdminFields'), loginOtp=document.getElementById('accountLoginOtpField'), loginPassword=document.getElementById('accountLoginPasswordField'), email=document.getElementById('accountEmail'), submit=document.getElementById('accountSubmit'), note=document.getElementById('accountPreviewNote');
  let mode='login';
- function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));reg.classList.toggle('portal-hidden',mode!=='register');admin.classList.toggle('portal-hidden',mode!=='admin');loginOtp.classList.toggle('portal-hidden',mode!=='login');submit.textContent=mode==='login'?'ĐĂNG NHẬP':mode==='register'?'TẠO TÀI KHOẢN':'XÁC MINH ADMIN';note.classList.remove('ok');note.textContent='Giao diện xem trước: '+(mode==='login'?'đăng nhập bằng Gmail và OTP':mode==='register'?'đăng ký bằng Discord ID và Gmail OTP':'xác minh Admin bằng Gmail OTP')+' chưa được kết nối backend.'}
+ function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));reg.classList.toggle('portal-hidden',mode!=='register');admin.classList.toggle('portal-hidden',mode!=='admin');loginOtp.classList.toggle('portal-hidden',mode!=='login');loginPassword.classList.toggle('portal-hidden',mode==='admin');email.closest('.portal-form-grid').classList.toggle('portal-hidden',mode==='admin');submit.textContent=mode==='login'?'ĐĂNG NHẬP':mode==='register'?'TẠO TÀI KHOẢN':'XÁC MINH ADMIN';note.classList.remove('ok');note.textContent='Giao diện xem trước: '+(mode==='login'?'có thể chọn mật khẩu hoặc OTP':mode==='register'?'đăng ký tài khoản bằng mật khẩu và Gmail OTP':'Admin chỉ xác minh bằng OTP gửi đến Gmail quản trị')+'. Backend gửi và kiểm tra OTP chưa được kết nối.'}
  tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
- document.getElementById('requestEmailOtp').addEventListener('click',()=>{note.classList.remove('ok');note.textContent='Nút gửi OTP chỉ là giao diện demo. Chưa có dịch vụ email/backend nên chưa gửi thư.'});
- document.getElementById('accountPreviewForm').addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');note.textContent='Đây mới là giao diện. Chưa có backend nên không tạo tài khoản, không đăng nhập và không gửi OTP.'});
+ function otpDemo(target){note.classList.remove('ok');note.textContent='Đã thiết kế nút gửi OTP cho '+target+', nhưng website chưa có backend/email service nên hiện tại chưa thể gửi thư thật.'}
+ document.getElementById('requestLoginOtp').addEventListener('click',()=>otpDemo(email.value||'Gmail tài khoản'));
+ document.getElementById('requestEmailOtp').addEventListener('click',()=>otpDemo(email.value||'Gmail đăng ký'));
+ document.getElementById('requestAdminOtp').addEventListener('click',()=>otpDemo('anvo3971@gmail.com'));
+ document.getElementById('accountPreviewForm').addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');note.textContent='Đây mới là giao diện. Backend chưa kết nối nên chưa thể đăng nhập, tạo tài khoản hoặc xác minh Admin.'});
  const portal=document.getElementById('accountPortal'), generator=document.getElementById('generatorPanel'), generatorHead=document.getElementById('generatorHead');
  document.getElementById('openGenerator').addEventListener('click',()=>{portal.style.display='none';generator.style.display='block';generatorHead.style.display='flex';generator.scrollIntoView({behavior:'smooth',block:'start'})});
  document.getElementById('backToPortal').addEventListener('click',()=>{generator.style.display='none';generatorHead.style.display='none';portal.style.display='block';portal.scrollIntoView({behavior:'smooth',block:'start'})});
