@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b19">
+<title>MCBOT Community — Green UI Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#09130d;--panel:#101f15;--panel2:#172b1d;--line:#2b4933;--green:#63d471;--lime:#a4ed78;--text:#edf8ed;--muted:#9bb39d;--gold:#e7c66a;--red:#ff8989}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at 12% -8%,#28552c 0,transparent 35%),radial-gradient(ellipse at 100% 20%,#1c3a23 0,transparent 30%),linear-gradient(145deg,#08110b,#0d1b11 55%,#09130d)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(90deg,#9be17a 1px,transparent 1px),linear-gradient(#9be17a 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+a{color:inherit;text-decoration:none}.shell{position:relative;max-width:1120px;margin:auto;padding:24px 20px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;display:grid;place-items:center;border:2px solid #a4ed78;border-radius:12px;background:linear-gradient(145deg,#75ce59,#286d35);box-shadow:inset 0 0 0 4px #173d20,0 8px 25px #0007;color:#102414;font-size:25px;font-weight:1000;text-shadow:1px 1px #c5ff9a}.brand-name{font-weight:950;letter-spacing:.09em;font-size:18px}.brand-sub{font-size:10px;color:#9bbd9b;letter-spacing:.16em}.status{display:flex;align-items:center;gap:8px;color:#a8c5a9;font-size:12px;border:1px solid var(--line);background:#102017bb;padding:8px 12px;border-radius:99px}.dot{width:8px;height:8px;border-radius:50%;background:#72df7b;box-shadow:0 0 12px #72df7b}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;margin-bottom:36px}.eyebrow{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.045em;margin:12px 0 16px}.hero h1 span{color:var(--lime);text-shadow:0 0 25px #83e66a40}.hero p{max-width:570px;color:#abc0ad;font-size:15px}.hero-art{min-height:225px;border:1px solid #365c3b;border-radius:22px;background:linear-gradient(145deg,#1a3822,#0e1d13);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 22px 60px #0005}.hero-art:before,.hero-art:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #8cda7140;transform:rotate(45deg)}.hero-art:after{width:130px;height:130px}.cube{position:relative;width:108px;height:108px;transform:rotate(-8deg);filter:drop-shadow(0 18px 18px #0008)}.cube-top{position:absolute;top:0;left:0;width:108px;height:54px;background:#a5e879;clip-path:polygon(50% 0,100% 28%,50% 58%,0 28%)}.cube-left{position:absolute;top:30px;left:0;width:54px;height:78px;background:#438b42;clip-path:polygon(0 0,100% 30%,100% 100%,0 70%)}.cube-right{position:absolute;top:30px;left:54px;width:54px;height:78px;background:#286333;clip-path:polygon(0 30%,100% 0,100% 70%,0 100%)}.art-label{position:absolute;bottom:17px;font-size:10px;letter-spacing:.25em;color:#9fc59e}
+.layout{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(280px,.75fr);gap:18px;align-items:start}.panel{background:linear-gradient(160deg,#14271aee,#0e1b12f2);border:1px solid #315139;border-radius:18px;padding:22px;box-shadow:0 16px 45px #0004}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.panel h2{font-size:18px;margin:0}.mini{color:var(--muted);font-size:12px}.tabs{display:flex;gap:6px;padding:5px;background:#09150d;border:1px solid #29452f;border-radius:12px;margin-bottom:20px}.tab{flex:1;border:0;background:transparent;color:#9eb49f;padding:10px 8px;border-radius:8px;font:700 13px system-ui;cursor:pointer}.tab.active{background:linear-gradient(135deg,#79df75,#43a957);color:#0c2411;box-shadow:0 4px 14px #56c96933}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:#c4d8c5;font-weight:750}input{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #35543b;background:#09150d;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #63d47120}input::placeholder{color:#627b66}.hint{font-size:11px;color:#8fa891}.btn{border:0;border-radius:10px;padding:12px 16px;font:800 13px system-ui;cursor:pointer;transition:.16s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.primary{background:linear-gradient(135deg,#a4ed78,#55c96a);color:#102414}.ghost{background:#203a27;color:#d9edda;border:1px solid #3a5c40}.wide{width:100%;margin-top:17px}.form-note{margin-top:12px;min-height:20px;font-size:12px;color:var(--gold)}.form-note.ok{color:var(--lime)}.divider{display:flex;align-items:center;gap:12px;color:#78917b;font-size:11px;margin:17px 0}.divider:before,.divider:after{content:"";height:1px;background:#2a4530;flex:1}.side-title{font-size:13px;font-weight:850;margin:0 0 13px}.feature{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #29432f}.feature:last-child{border:0}.feature-icon{width:34px;height:34px;flex:none;border-radius:9px;background:#203d27;display:grid;place-items:center;color:var(--lime);font-size:16px}.feature b{display:block;font-size:13px}.feature span{display:block;color:#93aa96;font-size:11px;margin-top:2px}.demo{margin-top:17px;border:1px dashed #4e7652;background:#102217;border-radius:12px;padding:13px}.demo b{font-size:12px;color:var(--lime)}.demo p{margin:5px 0 0;color:#9eb5a0;font-size:11px}.admin-link{margin-top:14px;width:100%;background:#1b2a20;border:1px solid #3b5840;color:#b9d1bb}.dashboard{display:none}.dashboard.show{display:block}.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0b180f;border:1px solid #2b4932;border-radius:12px;padding:13px}.stat strong{display:block;font-size:22px;color:var(--lime)}.stat span{font-size:11px;color:#94ab97}.config-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #29432f;font-size:12px}.config-row span{color:#93aa96}.config-row b{text-align:right;overflow-wrap:anywhere}.tag{font-size:10px;border-radius:99px;padding:4px 8px;background:#243d29;color:#b8e7a9}.footer{text-align:center;color:#68806c;font-size:11px;margin-top:30px}.hidden{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:18px}.hero-art{min-height:165px}.layout{grid-template-columns:1fr}.top{margin-bottom:28px}.shell{padding:18px 13px 30px}}@media(max-width:460px){.status{font-size:0}.status .dot{margin:0}.panel{padding:16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand-name{font-size:15px}.stat-grid{gap:6px}.stat{padding:10px}.stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><a class="brand" href="#"><div class="logo">M</div><div><div class="brand-name">MCBOT COMMUNITY</div><div class="brand-sub">BLOCK BY BLOCK · BOT BY BOT</div></div></a><div class="status"><i class="dot"></i> COMMUNITY PREVIEW</div></header>
+<section class="hero"><div><div class="eyebrow">✦ YOUR SERVER. YOUR BOT. YOUR CONTROL.</div><h1>Build your own<br><span>Minecraft bot.</span></h1><p>Không gian quản lý bot Minecraft gọn gàng, an toàn và dễ dùng. Đăng ký tài khoản để quản lý cấu hình của bạn — bản này là giao diện xem trước.</p></div><div class="hero-art"><div class="cube"><div class="cube-top"></div><div class="cube-left"></div><div class="cube-right"></div></div><div class="art-label">MCBOT · COMMUNITY WORLD</div></div></section>
+<main class="layout">
+<section class="panel" id="authPanel">
+<div class="panel-head"><div><h2 id="formTitle">Chào mừng trở lại</h2><div class="mini" id="formSubtitle">Đăng nhập để vào khu vực thành viên</div></div><span class="tag">PREVIEW UI</span></div>
+<div class="tabs"><button class="tab active" data-mode="login">Đăng nhập</button><button class="tab" data-mode="register">Đăng ký</button><button class="tab" data-mode="admin">Admin</button></div>
+<form id="authForm">
+<div id="registerFields" class="hidden">
+<div class="form-grid">
+<div class="field full"><label for="newName">TÊN HIỂN THỊ</label><input id="newName" placeholder="Tên thành viên"></div>
+<div class="field full"><label for="discord">DISCORD USERNAME</label><input id="discord" placeholder="username Discord"></div>
+<div class="field full"><label for="discordId">DISCORD USER ID</label><input id="discordId" placeholder="ID Discord ổn định"></div>
+</div><div class="divider">THÔNG TIN TÀI KHOẢN</div>
+</div>
+<div class="field full"><label for="email">GMAIL</label><input id="email" type="email" placeholder="you@gmail.com" autocomplete="email"></div>
+<div class="field full" style="margin-top:12px"><label for="password">MẬT KHẨU</label><input id="password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password"></div>
+<div id="adminFields" class="hidden">
+<div class="field full" style="margin-top:12px"><label for="adminCode">MÃ ADMIN 8 CHỮ SỐ</label><input id="adminCode" inputmode="numeric" maxlength="8" placeholder="••••••••"></div>
+<div class="field full" style="margin-top:12px"><label for="otp">GMAIL OTP</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="Mã xác minh email"></div>
+</div>
+<button class="btn primary wide" id="submitBtn" type="submit">ĐĂNG NHẬP</button><div class="form-note" id="formNote" role="status">Bản xem trước — chưa gửi dữ liệu hoặc xác thực tài khoản.</div>
+</form>
+</section>
+<aside class="panel">
+<h3 class="side-title">ĐƯỢC THIẾT KẾ CHO CỘNG ĐỒNG</h3>
+<div class="feature"><div class="feature-icon">▣</div><div><b>Tài khoản riêng</b><span>Mỗi thành viên chỉ quản lý cấu hình của chính mình.</span></div></div>
+<div class="feature"><div class="feature-icon">✉</div><div><b>Xác minh Gmail</b><span>Mã OTP có thời hạn, dùng một lần.</span></div></div>
+<div class="feature"><div class="feature-icon">⚙</div><div><b>Bot dashboard</b><span>Lưu host, port, tên bot và chủ bot.</span></div></div>
+<div class="feature"><div class="feature-icon">⬡</div><div><b>Admin riêng biệt</b><span>Phân quyền và xác minh nhiều lớp.</span></div></div>
+<div class="demo"><b>🔒 BẢO MẬT LÀ ƯU TIÊN</b><p>Không hiển thị mật khẩu hoặc password hash cho admin. Mã reset sẽ gắn với user ID cố định, không dựa vào tên hiển thị.</p></div>
+<button class="btn admin-link" id="adminShortcut" type="button">MỞ KHU VỰC ADMIN ↗</button>
+</aside>
+<section class="panel dashboard" id="dashboard">
+<div class="dash-top"><div><h2>Member Dashboard</h2><div class="mini">Xin chào, thành viên MCBOT</div></div><span class="tag">DEMO DATA</span></div>
+<div class="stat-grid"><div class="stat"><strong>01</strong><span>Bot profiles</span></div><div class="stat"><strong>—</strong><span>Trạng thái</span></div><div class="stat"><strong>FREE</strong><span>Gói tài khoản</span></div></div>
+<h3 class="side-title" style="margin-top:20px">CẤU HÌNH BOT</h3>
+<div class="config-row"><span>Server host</span><b>play.example.net</b></div><div class="config-row"><span>Port</span><b>25565</b></div><div class="config-row"><span>Tên bot</span><b>MyCommunityBot</b></div><div class="config-row"><span>Chủ bot</span><b>PlayerName</b></div>
+<button class="btn ghost wide" id="backBtn" type="button">QUAY LẠI GIAO DIỆN ĐĂNG NHẬP</button>
+</section>
+</main>
+<div class="footer">MCBOT Community · Unofficial community project · Minecraft is a trademark of Mojang Studios</div>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], title=document.getElementById('formTitle'), subtitle=document.getElementById('formSubtitle'), registerFields=document.getElementById('registerFields'), adminFields=document.getElementById('adminFields'), submitBtn=document.getElementById('submitBtn'), note=document.getElementById('formNote'), form=document.getElementById('authForm');
+let mode='login';
+function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.mode===mode));registerFields.classList.toggle('hidden',mode!=='register');adminFields.classList.toggle('hidden',mode!=='admin');title.textContent=mode==='login'?'Chào mừng trở lại':mode==='register'?'Tạo tài khoản MCBOT':'Admin Control Center';subtitle.textContent=mode==='login'?'Đăng nhập để vào khu vực thành viên':mode==='register'?'Tạo hồ sơ thành viên mới':'Xác minh nhiều lớp dành riêng cho quản trị viên';submitBtn.textContent=mode==='login'?'ĐĂNG NHẬP':mode==='register'?'TẠO TÀI KHOẢN':'XÁC MINH ADMIN';document.getElementById('formNote').textContent='Bản xem trước — chưa gửi dữ liệu hoặc xác thực tài khoản.';note.classList.remove('ok')}
+tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.mode)));
+document.getElementById('adminShortcut').addEventListener('click',()=>{setMode('admin');document.getElementById('authPanel').scrollIntoView({behavior:'smooth',block:'center'})});
+form.addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');note.textContent=mode==='admin'?'Admin UI đã sẵn sàng để xem — xác thực thật chưa được kết nối.':mode==='register'?'Form đăng ký đã dựng xong — Gmail OTP/backend chưa được kết nối.':'Form đăng nhập đã dựng xong — chưa có tài khoản thật để xác thực.'});
+document.getElementById('backBtn').addEventListener('click',()=>{document.getElementById('dashboard').classList.remove('show');document.getElementById('authPanel').classList.remove('hidden')});
+</script>
+</body></html>
