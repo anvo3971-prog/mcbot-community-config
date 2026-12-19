@@ -1,0 +1,17 @@
+name: Mock tests
+
+on:
+  push:
+    branches:
+      - feat/v1.1-stability
+  workflow_dispatch:
+
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
