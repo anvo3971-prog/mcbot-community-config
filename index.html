@@ -330,13 +330,13 @@
 (function(){
  const tabs=[...document.querySelectorAll('[data-account-mode]')], reg=document.getElementById('accountRegisterFields'), admin=document.getElementById('accountAdminFields'), loginOtp=document.getElementById('accountLoginOtpField'), loginPassword=document.getElementById('accountLoginPasswordField'), email=document.getElementById('accountEmail'), submit=document.getElementById('accountSubmit'), note=document.getElementById('accountPreviewNote');
  let mode='login';
- function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));reg.classList.toggle('portal-hidden',mode!=='register');admin.classList.toggle('portal-hidden',mode!=='admin');loginOtp.classList.toggle('portal-hidden',mode!=='login');loginPassword.classList.toggle('portal-hidden',mode!=='login');email.closest('.portal-form-grid').classList.toggle('portal-hidden',mode==='admin');submit.textContent=mode==='login'?'ĐĂNG NHẬP':mode==='register'?'TẠO TÀI KHOẢN':'XÁC MINH ADMIN';note.classList.remove('ok');note.textContent='Giao diện xem trước: '+(mode==='login'?'có thể chọn mật khẩu hoặc OTP':mode==='register'?'đăng ký tài khoản bằng mật khẩu và Gmail OTP':'Admin chỉ xác minh bằng OTP gửi đến Gmail quản trị')+'. Backend gửi và kiểm tra OTP chưa được kết nối.'}
+ function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));reg.classList.toggle('portal-hidden',mode!=='register');admin.classList.toggle('portal-hidden',mode!=='admin');loginOtp.classList.toggle('portal-hidden',mode!=='login');loginPassword.classList.toggle('portal-hidden',mode!=='login');email.closest('.portal-form-grid').classList.toggle('portal-hidden',mode==='admin');submit.textContent=window.mcbotTranslate(mode==='login'?'ĐĂNG NHẬP':mode==='register'?'TẠO TÀI KHOẢN':'XÁC MINH ADMIN',window.mcbotLanguage||'vi');note.classList.remove('ok');note.textContent=window.mcbotTranslate('Bản xem trước: '+(mode==='login'?'có thể chọn mật khẩu hoặc OTP':mode==='register'?'đăng ký tài khoản bằng mật khẩu và Gmail OTP':'Admin chỉ xác minh bằng OTP gửi đến Gmail quản trị')+'. Backend gửi và kiểm tra OTP chưa được kết nối.',window.mcbotLanguage||'vi')}
  tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
- function otpDemo(target){note.classList.remove('ok');note.textContent='Đã thiết kế nút gửi OTP cho '+target+', nhưng website chưa có backend/email service nên hiện tại chưa thể gửi thư thật.'}
+ function otpDemo(target){note.classList.remove('ok');note.textContent=window.mcbotTranslate('Đã thiết kế nút gửi OTP cho '+target+', nhưng website chưa có backend/email service nên hiện tại chưa thể gửi thư thật.',window.mcbotLanguage||'vi')}
  document.getElementById('requestLoginOtp').addEventListener('click',()=>otpDemo(email.value||'Gmail tài khoản'));
  document.getElementById('requestEmailOtp').addEventListener('click',()=>otpDemo(email.value||'Gmail đăng ký'));
  document.getElementById('requestAdminOtp').addEventListener('click',()=>otpDemo('anvo3971@gmail.com'));
- document.getElementById('accountPreviewForm').addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');note.textContent='Đây mới là giao diện. Backend chưa kết nối nên chưa thể đăng nhập, tạo tài khoản hoặc xác minh Admin.'});
+ document.getElementById('accountPreviewForm').addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');note.textContent=window.mcbotTranslate('Đây mới là giao diện. Backend chưa kết nối nên chưa thể đăng nhập, tạo tài khoản hoặc xác minh Admin.',window.mcbotLanguage||'vi')});
  const portal=document.getElementById('accountPortal'), generator=document.getElementById('generatorPanel'), generatorHead=document.getElementById('generatorHead');
 
  document.getElementById('backToPortal').addEventListener('click',()=>{generator.style.display='none';generatorHead.style.display='none';portal.style.display='block';portal.scrollIntoView({behavior:'smooth',block:'start'})});
@@ -345,38 +345,138 @@
 
 <script>
 (function(){
- const menu=document.getElementById('siteMenu');
- const toggle=document.getElementById('menuToggle');
- const title=document.getElementById('menuTitle');
- const languageLabel=document.getElementById('menuLanguageLabel');
- const troll=document.getElementById('menuTroll');
+ const menu=document.getElementById('siteMenu'),toggle=document.getElementById('menuToggle');
+ const title=document.getElementById('menuTitle'),languageLabel=document.getElementById('menuLanguageLabel'),troll=document.getElementById('menuTroll');
  const langButtons=[...document.querySelectorAll('[data-lang]')];
- const copy={
-  vi:{title:'Minecraftbot Creator',language:'Ngôn ngữ',troll:'Đọc là gay',open:'Mở menu',close:'Đóng menu'},
-  en:{title:'Minecraftbot Creator',language:'Language',troll:'If you read this, you are gay',open:'Open menu',close:'Close menu'}
+ const pairs=[
+ ['✦ MINECRAFT COMMUNITY CONTROL','✦ ĐIỀU KHIỂN CỘNG ĐỒNG MINECRAFT'],
+ ['Đăng nhập, tạo tài khoản hoặc truy cập khu vực quản trị.','Log in, create an account, or access the admin area.'],
+ ['Khu vực tài khoản','Account area'],['ĐĂNG NHẬP','LOG IN'],['ĐĂNG KÝ','REGISTER'],
+ ['GMAIL / TÊN TÀI KHOẢN','EMAIL / USERNAME'],['Gmail hoặc tên tài khoản','Email or username'],
+ ['MẬT KHẨU TÀI KHOẢN','ACCOUNT PASSWORD'],['Nhập mật khẩu','Enter your password'],
+ ['ĐĂNG NHẬP BẰNG OTP · 8 SỐ','LOG IN WITH OTP · 8 DIGITS'],['Nhập mã OTP','Enter OTP code'],
+ ['GỬI MÃ OTP','SEND OTP'],['TÊN HIỂN THỊ','DISPLAY NAME'],['Tên thành viên','Display name'],
+ ['DISCORD USER ID','DISCORD USER ID'],['Tạo mật khẩu','Create a password'],['XÁC NHẬN MẬT KHẨU','CONFIRM PASSWORD'],
+ ['Nhập lại mật khẩu','Re-enter your password'],['GMAIL OTP · 8 SỐ','EMAIL OTP · 8 DIGITS'],
+ ['ADMIN OTP · 8 SỐ','ADMIN OTP · 8 DIGITS'],['Nhập mã OTP Admin','Enter admin OTP'],
+ ['GỬI MÃ ADMIN OTP','SEND ADMIN OTP'],['Mã Admin được gửi đến email quản trị đã cấu hình:','Admin code will be sent to the configured administrator email:'],
+ ['TẠO TÀI KHOẢN','CREATE ACCOUNT'],['XÁC MINH ADMIN','VERIFY ADMIN'],
+ ['Bản giao diện: hệ thống tài khoản chưa kết nối backend.','Preview only: the account system is not connected to a backend.'],
+ ['🔒 Bản xem trước chưa gửi hoặc lưu mật khẩu/OTP. Không nhập mật khẩu thật cho đến khi backend được triển khai.','🔒 This preview does not send or store passwords/OTPs. Do not enter a real password until the backend is deployed.'],
+ ['Điền thông tin server và tài khoản bot. Nhấn hoàn tất để tạo','Enter the server and bot account details. Select Generate to create'],
+ ['đã được điền sẵn cấu hình.','with your configuration pre-filled.'],
+ ['IP / Host server','Server IP / Host'],['Port server','Server port'],['Tên bot','Bot name'],
+ ['Mật khẩu server (/login, nếu cần)','Server password (/login, if required)'],
+ ['Để trống nếu server không dùng /login','Leave blank if the server does not use /login'],
+ ['Chỉ dùng mật khẩu riêng của server, không phải mật khẩu Microsoft. Tối đa 100 ký tự; không dùng mật khẩu quan trọng ở nơi khác.','Use a server-specific password, not your Microsoft password. Maximum 100 characters; do not reuse an important password.'],
+ ['Tên chủ trong game','In-game owner name'],['Bot chỉ nhận lệnh','The bot only accepts the command'],
+ ['từ đúng tên người chơi này.','from this exact player name.'],
+ ['HOÀN TẤT · HIỆN CODE','GENERATE · SHOW CODE'],['XÓA FORM','RESET FORM'],
+ ['🔒 Riêng tư: dữ liệu được ghép vào mã ngay trong trình duyệt. Trang không gửi thông tin lên máy chủ. Mã tạo ra có thể chứa mật khẩu server, đừng chia sẻ công khai.','🔒 Privacy: your data is inserted into the code in your browser. This page does not send it to a server. The generated code may contain your server password; do not share it publicly.'],
+ ['Đã tạo bot riêng và mã kích hoạt!','Your bot and activation code have been generated!'],
+ ['Mỗi cấu hình có thư mục và lệnh chạy riêng trong Termux. Cài một lần; lần sau nhập mã là chạy.','Each configuration has its own Termux folder and launch command. Install once; enter the code to run it next time.'],
+ ['MÃ KÍCH HOẠT RIÊNG','PRIVATE ACTIVATION CODE'],['Đây cũng chính là lệnh chạy bot. Giữ mã này để dùng những lần sau.','This is also the command used to launch the bot. Keep it for future use.'],
+ ['SAO CHÉP LỆNH CÀI ĐẶT (1 LẦN)','COPY INSTALL COMMAND (ONCE)'],['SAO CHÉP MÃ CHẠY BOT','COPY BOT LAUNCH CODE'],
+ ['Mã nguồn bot.js đã tạo','Generated bot.js source code'],
+ ['Mỗi mã có 64 bit ngẫu nhiên. Nếu một mã đã tồn tại trên máy, trình cài sẽ từ chối ghi đè bot cũ.','Each code contains 64 random bits. If a code already exists on the device, the installer will refuse to overwrite the existing bot.'],
+ ['Cách dùng:','How to use:'],['1. Nhấn','1. Select'],['rồi dán vào Termux.','then paste it into Termux.'],
+ ['2. Trình cài tự tạo thư mục bot riêng, lưu','2. The installer creates a dedicated bot folder, saves'],
+ ['cài Mineflayer và tạo lệnh kích hoạt.','installs Mineflayer, and creates a launch command.'],
+ ['3. Từ lần sau, chỉ cần mở Termux và nhập mã kích hoạt hiện trên web rồi nhấn Enter — không cần','3. Next time, open Termux and enter the activation code shown on the website, then press Enter — no need to'],
+ ['không cần dán lại mã nguồn.','or paste the source code again.'],
+ ['4. Mỗi bot có mã riêng. Tạo bot khác không ghi đè bot đang có.','4. Each bot has its own code. Creating another bot will not overwrite an existing one.'],
+ ['← TÀI KHOẢN','← ACCOUNT'],['Mở menu','Open menu'],['Đóng menu','Close menu'],
+ ['Bản xem trước: có thể chọn mật khẩu hoặc OTP. Backend gửi và kiểm tra OTP chưa được kết nối.','Preview: choose password or OTP sign-in. The backend for sending and verifying OTPs is not connected.'],
+ ['Bản xem trước: đăng ký tài khoản bằng mật khẩu và Gmail OTP. Backend gửi và kiểm tra OTP chưa được kết nối.','Preview: register with a password and email OTP. The backend for sending and verifying OTPs is not connected.'],
+ ['Bản xem trước: Admin chỉ xác minh bằng OTP gửi đến Gmail quản trị. Backend gửi và kiểm tra OTP chưa được kết nối.','Preview: Admin access uses an OTP sent to the administrator email only. The backend for sending and verifying OTPs is not connected.'],
+ ['Đã thiết kế nút gửi OTP cho','The OTP button is ready for'],
+ ['nhưng website chưa có backend/email service nên hiện tại chưa thể gửi thư thật.','but the website has no backend or email service, so it cannot send real emails yet.'],
+ ['Đây mới là giao diện. Backend chưa kết nối nên chưa thể đăng nhập, tạo tài khoản hoặc xác minh Admin.','This is only the interface. The backend is not connected, so login, registration, and Admin verification are not available yet.'],
+ ['Không sao chép được. Hãy cấp quyền clipboard cho trình duyệt rồi thử lại.','Could not copy. Allow clipboard access in your browser and try again.'],
+ ['Đã sao chép lệnh cài đặt một lần. Dán vào Termux để lưu bot và tạo mã kích hoạt.','Install command copied. Paste it into Termux to save the bot and create its activation code.'],
+ ['Đã sao chép mã chạy bot. Lần sau chỉ cần nhập mã này vào Termux.','Bot launch code copied. Next time, just enter this code in Termux.'],
+ ['Vui lòng nhập đúng và đủ thông tin: ','Please enter all required information correctly: '],
+ ['Host phải là domain, IPv4 hoặc IPv6 hợp lệ','Host must be a valid domain, IPv4, or IPv6 address'],
+ ['Port phải nằm trong khoảng 1–65535.','Port must be between 1 and 65535.'],
+ ['Tên bot phải dài 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới.','Bot name must be 3–16 characters and contain only letters, numbers, or underscores.'],
+ ['Tên chủ phải dài 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới.','Owner name must be 3–16 characters and contain only letters, numbers, or underscores.'],
+ ['Mật khẩu /login không được chứa khoảng trắng và tối đa 100 ký tự.','The /login password must not contain spaces and must be at most 100 characters.'],
+ ['Trình duyệt không hỗ trợ tạo mã kích hoạt an toàn. Hãy dùng trình duyệt mới.','Your browser does not support secure activation-code generation. Please use a modern browser.'],
+ ['Mẫu bot bị lỗi: không tìm thấy đúng một vị trí chèn cấu hình.','Bot template error: exactly one configuration insertion point was not found.'],
+ ['Đã tạo bot riêng. Cài một lần bằng lệnh Termux; lần sau chỉ nhập mã kích hoạt.','Your bot has been generated. Install it once with the Termux command; next time, just enter the activation code.'],
+ ['Không liên kết với Mojang/Microsoft','Not affiliated with Mojang/Microsoft']
+ ];
+ const enToVi=new Map(pairs.map(([vi,en])=>[en,vi]));
+ const viToEn=new Map(pairs);
+ const attrs={
+  placeholder:[
+   ['Gmail hoặc tên tài khoản','Email or username'],['Nhập mật khẩu','Enter your password'],['Nhập mã OTP','Enter OTP code'],
+   ['Tên thành viên','Display name'],['Discord User ID','Discord User ID'],['Tạo mật khẩu','Create a password'],
+   ['Nhập lại mật khẩu','Re-enter your password'],['Nhập mã OTP Admin','Enter admin OTP'],
+   ['Để trống nếu server không dùng /login','Leave blank if the server does not use /login']
+  ]
  };
  let language='vi';
- function setLanguage(next){
-  language=next;
-  title.textContent=copy[next].title;
-  languageLabel.textContent=copy[next].language;
-  troll.textContent=copy[next].troll;
-  langButtons.forEach(button=>button.classList.toggle('active',button.dataset.lang===next));
-  document.documentElement.lang=next;
+ function translateString(value,target){
+  const map=target==='en'?viToEn:enToVi;
+  if(map.has(value)) return map.get(value);
+  let out=value;
+  for(const [from,to] of map){
+   if(from.length>3 && out.includes(from)) out=out.split(from).join(to);
+  }
+  return out;
  }
+ function translatePage(target){
+  language=target;
+  document.documentElement.lang=target;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+   const old=node.nodeValue;
+   const trimmed=old.trim();
+   if(!trimmed) continue;
+   const translated=translateString(trimmed,target);
+   if(translated!==trimmed) node.nodeValue=old.replace(trimmed,translated);
+  }
+  document.querySelectorAll('input,textarea,button').forEach(el=>{
+   if(el.placeholder) el.placeholder=translateString(el.placeholder,target);
+   if(el.getAttribute('aria-label')) el.setAttribute('aria-label',translateString(el.getAttribute('aria-label'),target));
+  });
+  title.textContent='Minecraftbot Creator';
+  languageLabel.textContent=target==='vi'?'Ngôn ngữ':'Language';
+  troll.textContent=target==='vi'?'Đọc là gay':'If you read this, you are gay';
+  langButtons.forEach(button=>{
+   button.classList.toggle('active',button.dataset.lang===target);
+   button.textContent=target==='vi'?(button.dataset.lang==='vi'?'Tiếng Việt':'Tiếng Anh'):(button.dataset.lang==='vi'?'Vietnamese':'English');
+  });
+  toggle.setAttribute('aria-label',menu.hidden?(target==='vi'?'Mở menu':'Open menu'):(target==='vi'?'Đóng menu':'Close menu'));
+  window.mcbotLanguage=target;
+ }
+ window.mcbotTranslate=translateString;
+ window.mcbotSetLanguage=translatePage;
  toggle.addEventListener('click',()=>{
-  const opening=menu.hidden;
-  menu.hidden=!opening;
-  toggle.setAttribute('aria-expanded',String(opening));
-  toggle.setAttribute('aria-label',opening?copy[language].close:copy[language].open);
+  menu.hidden=!menu.hidden;
+  toggle.setAttribute('aria-expanded',String(!menu.hidden));
+  toggle.setAttribute('aria-label',menu.hidden?(language==='vi'?'Mở menu':'Open menu'):(language==='vi'?'Đóng menu':'Close menu'));
  });
- langButtons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
+ langButtons.forEach(button=>button.addEventListener('click',()=>translatePage(button.dataset.lang)));
  document.addEventListener('click',event=>{
   if(!menu.hidden&&!menu.contains(event.target)&&!toggle.contains(event.target)){
    menu.hidden=true;toggle.setAttribute('aria-expanded','false');
   }
  });
- setLanguage('vi');
+ const observer=new MutationObserver(records=>{
+  for(const record of records){
+   for(const added of record.addedNodes){
+    if(added.nodeType===Node.TEXT_NODE){
+     const value=added.nodeValue,translated=translateString(value,language);
+     if(value!==translated) added.nodeValue=translated;
+    }
+   }
+  }
+ });
+ observer.observe(document.body,{subtree:true,childList:true});
+ translatePage('vi');
 })();
 </script>
 </body>
