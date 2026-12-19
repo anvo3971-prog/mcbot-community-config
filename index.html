@@ -12,40 +12,64 @@
     .card{background:linear-gradient(180deg,#152236,#101a29);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 70px #0005}.intro{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:650;font-size:13px;color:#dce8f8}.hint{font-size:12px;color:var(--muted);margin-top:-3px}input{width:100%;background:#0b1422;border:1px solid #31455f;border-radius:12px;padding:13px 14px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5ee0a022}input::placeholder{color:#647995}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font:inherit;cursor:pointer}.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#052014;flex:1}.secondary{background:#24364d;color:#eaf3ff}.primary:active,.secondary:active{transform:translateY(1px)}.message{min-height:25px;margin:12px 2px 0;font-size:13px;color:var(--danger)}.message.ok{color:var(--accent)}.privacy{margin:12px 2px 0;padding:12px 14px;border:1px solid #315746;background:#10271f;border-radius:12px;color:#b8e8d1;font-size:12px}.result{display:none;margin-top:16px;padding:15px;border:1px solid #315746;background:#10271f;border-radius:14px}.result.show{display:block}.result strong{color:var(--accent)}.code-output{display:block;width:100%;min-height:380px;margin-top:12px;padding:13px;background:#07101c;border:1px solid #31455f;border-radius:12px;color:#d7f9e7;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;white-space:pre;overflow:auto}.result-actions{margin:12px 0}.activation-panel{margin-top:14px;padding:14px;background:#0b1422;border:1px solid #315746;border-radius:12px}.activation-panel label{display:block;margin-bottom:7px}.activation-code{display:block;font:800 20px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;color:var(--accent);overflow-wrap:anywhere}.steps{margin-top:20px;color:var(--muted);font-size:13px}.steps code{color:#d7f9e7;background:#1b3040;padding:2px 5px;border-radius:5px}.footer{text-align:center;color:#6f829d;font-size:12px;margin:18px 0}.req{color:var(--accent)}
     @media(max-width:520px){body{padding:16px 11px}.card{padding:17px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .primary{flex-basis:100%}}
   
-    :root{color-scheme:    <header class="brand"><div style="display:flex;align-items:center;gap:13px"><div class="logo">M</div><div><h1>MCBOT COMMUNITY</h1><p>MINECRAFT BOT CONTROL CENTER · C    <section class="portal" id="accountPortal">
-      <div class="portal-hero"><div><div class="portal-kicker">✦ MINECRAFT COMMUNITY CONTROL</div><h2>Build your own<br><span style="color:#a4ed78">Minecraft bot.</span></h2><p>Quản lý tài khoản và cấu hình bot trong một nơi. Chọn khu vực bên dưới để xem giao diện.</p></div><div class="portal-cube" aria-hidden="true">🟩</div></div>
-      <div class="portal-tabs" role="tablist"><button type="button" class="active" data-account-mode="login">ĐĂNG NHẬP</button><button type="button" data-account-mode="register">ĐĂNG KÝ</button><button type="button" data-account-mode="admin">ADMIN</button></div>
-      <form id="accountPreviewForm">
-        <div id="accountRegisterFields" class="portal-form-grid portal-hidden">
-          <div class="portal-field full"><label for="accountDisplayName">TÊN HIỂN THỊ</label><input id="accountDisplayName" placeholder="Tên thành viên"></div>
-          <div class="portal-field"><label for="accountDiscord">DISCORD USERNAME</label><input id="accountDiscord" placeholder="Tên Discord"></div>
-          <div class="portal-field"><label for="accountDiscordId">DISCORD USER ID</label><input id="accountDiscordId" placeholder="Discord User ID"></div>
-          <div class="portal-field"><label for="accountRegisterOtp">GMAIL OTP</label><input id="accountRegisterOtp" inputmode="numeric" maxlength="8" placeholder="Mã xác minh Gmail"></div>
-          <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestEmailOtp">GỬI MÃ OTP</button></div>
-        </div>
-        <div class="portal-form-grid">
-          <div class="portal-field full"><label for="accountEmail">GMAIL</label><input id="accountEmail" type="email" placeholder="you@gmail.com" autocomplete="email"></div>
-          <div class="portal-field full"><label for="accountPassword">MẬT KHẨU</label><input id="accountPassword" type="password" placeholder="Mật khẩu tài khoản" autocomplete="current-password"></div>
-        </div>
-        <div id="accountAdminFields" class="portal-form-grid portal-hidden" style="margin-top:12px">
-          <div class="portal-field"><label for="accountAdminCode">MÃ ADMIN 8 SỐ</label><input id="accountAdminCode" inputmode="numeric" maxlength="8" placeholder="••••••••"></div>
-          <div class="portal-field"><label for="accountOtp">GMAIL OTP</label><input id="accountOtp" inputmode="numeric" maxlength="8" placeholder="Mã OTP"></div>
-        </div>
-        <div class="portal-actions"><button class="portal-submit" id="accountSubmit" type="submit">ĐĂNG NHẬP</button><button class="portal-secondary" id="openGenerator" type="button">MỞ BOT GENERATOR ↗</button></div>
-        <div class="portal-note" id="accountPreviewNote" role="status" aria-live="polite">Giao diện xem trước: đăng nhập, đăng ký và OTP chưa được kết nối backend.</div>
-        <div class="portal-foot">🔒 Mật khẩu và mã OTP không được gửi đi trong bản xem trước này.</div>
-      </form>
-    </section>
-OMMUNITY</p></div></div><span style="font-size:11px;color:#a4ed78;border:1px solid #3b6542;border-radius:99px;padding:7px 11px;background:#102418">● COMMUNITY PORTAL</span></header>nd:radial-gradient(900px 520px at 8% -10%,#285a2b 0%,transparent 58%),radial-gradient(700px 400px at 100% 10%,#1d4225 0%,transparent 55%),#08130b}
+
+    :root{color-scheme:dark;--bg:#08130b}
+    body{background:radial-gradient(900px 520px at 8% -10%,#285a2b 0%,transparent 58%),radial-gradient(700px 400px at 100% 10%,#1d4225 0%,transparent 55%),#08130b}
     body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;background-image:linear-gradient(90deg,#a4ed78 1px,transparent 1px),linear-gradient(#a4ed78 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
-    .wrap{position:relative;max-width:1040px}.brand{justify-content:space-between;padding:10px 0 22px;border-bottom:1px solid #34563a;margin-bottom:26px}.logo{border-radius:10px;background:linear-gradient(145deg,#a4ed78,#368c42);box-shadow:inset 0 0 0 4px #1c4924,0 8px 25px #0008}.card{background:linear-gradient(155deg,#172d1d,#0e1b12);border:1px solid #34563a;border-radius:18px;box-shadow:0 20px 60px #0006}.intro{color:#a8c3a8}input{background:#09160d;border-color:#385a3d}input:focus{border-color:#8be36d;box-shadow:0 0 0 3px #8be36d22}.primary{background:linear-gradient(135deg,#a4ed78,#4fbd60);color:#102414}.secondary{background:#213b27;color:#eaf6e8}.privacy,.result,.activation-panel{background:#102418;border-color:#3b6943;color:#c4e8c2}.result strong,.activation-code,.req{color:#a4ed78}.steps code{background:#1c3822;color:#c9f7bb}
-    .portal{margin:0 0 20px;padding:22px;border:1px solid #3a6240;border-radius:18px;background:linear-gradient(145deg,#142b1a,#0d1b11);box-shadow:0 18px 55px #0005}.portal-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;margin-bottom:18px}.portal-kicker{font-size:10px;letter-spacing:.2em;color:#a4ed78;font-weight:900}.portal h2{font-size:clamp(27px,4vw,43px);line-height:1.08;margin:9px 0}.portal p{color:#a9c0aa;margin:0}.portal-cube{min-height:125px;border:1px solid #3b6542;border-radius:15px;background:radial-gradient(circle at 50% 40%,#315e32,#102016 70%);display:grid;place-items:center;font-size:66px;text-shadow:0 8px 22px #0009}.portal-tabs{display:flex;gap:7px;padding:5px;background:#09150d;border:1px solid #34563a;border-radius:12px;margin:18px 0}.portal-tabs button{flex:1;border:0;border-radius:8px;padding:11px 8px;background:transparent;color:#a6bea7;font-weight:800;cursor:pointer}.portal-tabs button.active{background:linear-gradient(135deg,#a4ed78,#4fbd60);color:#102414}.portal-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.portal-field{display:flex;flex-direction:column;gap:6px}.portal-field.full{grid-column:1/-1}.portal-field label{font-size:12px;color:#cfe2ce}.portal-field input{padding:12px;border-radius:10px}.portal-actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}.portal-submit{border:0;border-radius:10px;padding:12px 18px;font-weight:900;background:linear-gradient(135deg,#a4ed78,#4fbd60);color:#102414;cursor:pointer}.portal-note{font-size:12px;color:#e7c66a;min-height:20px;margin-top:10px}.portal-note.ok{color:#a4ed78}.portal-secondary{border:1px solid #3b6041;background:#203a26;color:#dff0dc;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer}.portal-foot{font-size:11px;color:#8eaa91;margin-top:10px}.portal-hidden{display:none!important}.generator-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.generator-head button{border:1px solid #426b47;background:#203b26;color:#dff0dc;border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer}
-    @media(max-width:620px){.portal-hero{grid-template-columns:1fr}.portal-cube{min-height:90px;font-size:48px}.portal-form-grid{grid-template-columns:1fr}.portal-field.full{grid-column:auto}.brand{margin-top:0}}
+    .wrap{position:relative;max-width:1040px}.brand{justify-content:space-between;padding:10px 0 22px;border-bottom:1px solid #34563a;margin-bottom:26px}.logo{border-radius:10px;background:linear-gradient(145deg,#a4ed78,#368c42);box-shadow:inset 0 0 0 4px #1c4924,0 8px 25px #0008}
+    .card{background:linear-gradient(155deg,#172d1d,#0e1b12);border:1px solid #34563a;border-radius:18px;box-shadow:0 20px 60px #0006}.intro{color:#a8c3a8}input{background:#09160d;border-color:#385a3d}input:focus{border-color:#8be36d;box-shadow:0 0 0 3px #8be36d22}.primary{background:linear-gradient(135deg,#a4ed78,#4fbd60);color:#102414}.secondary{background:#213b27;color:#eaf6e8}.privacy,.result,.activation-panel{background:#102418;border-color:#3b6943;color:#c4e8c2}.result strong,.activation-code,.req{color:#a4ed78}.steps code{background:#1c3822;color:#c9f7bb}
+    .portal{margin:0 0 20px;padding:clamp(18px,4vw,30px);border:1px solid #3a6240;border-radius:20px;background:linear-gradient(145deg,#142b1a,#0d1b11);box-shadow:0 18px 55px #0005}
+    .portal-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;margin-bottom:22px}.portal-kicker{font-size:11px;letter-spacing:.2em;color:#a4ed78;font-weight:900}.portal h2{font-size:clamp(29px,5vw,48px);line-height:1.08;margin:9px 0}.portal p{color:#a9c0aa;margin:0}.portal-cube{min-height:145px;border:1px solid #3b6542;border-radius:16px;background:radial-gradient(circle at 50% 40%,#315e32,#102016 70%);display:grid;place-items:center;font-size:72px;text-shadow:0 8px 22px #0009}
+    .portal-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 22px}
+    .portal-tabs button{min-height:62px;border:1px solid #426b47;border-radius:13px;padding:14px 10px;background:#14271a;color:#c4d9c3;font-size:clamp(13px,2vw,16px);font-weight:900;letter-spacing:.04em;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+    .portal-tabs button.active{background:linear-gradient(135deg,#a4ed78,#4fbd60);border-color:#a4ed78;color:#102414;box-shadow:0 7px 22px #79db6540}.portal-tabs button:active,.portal-submit:active,.portal-secondary:active{transform:translateY(1px)}
+    .portal-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.portal-field{display:flex;flex-direction:column;gap:7px}.portal-field.full{grid-column:1/-1}.portal-field label{font-size:12px;color:#cfe2ce;font-weight:850;letter-spacing:.04em}.portal-field input{min-height:52px;padding:14px;border-radius:11px}
+    .portal-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.portal-submit,.portal-secondary{min-height:58px;border-radius:12px;padding:15px 18px;font-size:15px;font-weight:950;letter-spacing:.035em;cursor:pointer}
+    .portal-submit{border:0;background:linear-gradient(135deg,#a4ed78,#4fbd60);color:#102414;box-shadow:0 8px 24px #5cbf5540}.portal-secondary{border:1px solid #3b6041;background:#203a26;color:#dff0dc}
+    .portal-note{font-size:13px;color:#e7c66a;min-height:22px;margin-top:14px}.portal-note.ok{color:#a4ed78}.portal-foot{font-size:12px;color:#8eaa91;margin-top:12px}.portal-hidden{display:none!important}
+    .generator-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.generator-head button{border:1px solid #426b47;background:#203b26;color:#dff0dc;border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer}
+    @media(max-width:620px){.portal-hero{grid-template-columns:1fr}.portal-cube{min-height:90px;font-size:48px}.portal-form-grid{grid-template-columns:1fr}.portal-field.full{grid-column:auto}.portal-actions{grid-template-columns:1fr}.portal-tabs{gap:6px}.portal-tabs button{min-height:58px;padding:10px 5px;font-size:12px}.brand{margin-top:0}}
 </style>
 </head>
 <body>
   <main class="wrap">
     <header class="brand"><div class="logo">M</div><div><h1>MCBOT COMMUNITY</h1><p>JAVA EDITION · MULTI-SERVER CONFIG GENERATOR</p></div></header>
+
+    <section class="portal" id="accountPortal">
+      <div class="portal-hero">
+        <div><div class="portal-kicker">✦ MINECRAFT COMMUNITY CONTROL</div><h2>MCBOT<br><span style="color:#a4ed78">COMMUNITY PORTAL</span></h2><p>Đăng nhập, tạo tài khoản hoặc truy cập khu vực quản trị.</p></div>
+        <div class="portal-cube" aria-hidden="true">🟩</div>
+      </div>
+      <div class="portal-tabs" role="tablist" aria-label="Khu vực tài khoản">
+        <button type="button" class="active" data-account-mode="login">ĐĂNG NHẬP</button>
+        <button type="button" data-account-mode="register">ĐĂNG KÝ</button>
+        <button type="button" data-account-mode="admin">ADMIN</button>
+      </div>
+      <form id="accountPreviewForm" novalidate>
+        <div id="accountRegisterFields" class="portal-form-grid portal-hidden">
+          <div class="portal-field full"><label for="accountDisplayName">TÊN HIỂN THỊ</label><input id="accountDisplayName" placeholder="Tên thành viên" autocomplete="username"></div>
+          <div class="portal-field"><label for="accountDiscord">DISCORD USERNAME</label><input id="accountDiscord" placeholder="Tên Discord"></div>
+          <div class="portal-field"><label for="accountDiscordId">DISCORD USER ID</label><input id="accountDiscordId" inputmode="numeric" placeholder="Discord User ID"></div>
+          <div class="portal-field"><label for="accountRegisterOtp">GMAIL OTP</label><input id="accountRegisterOtp" inputmode="numeric" maxlength="8" placeholder="Mã xác minh Gmail"></div>
+          <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestEmailOtp">GỬI MÃ OTP</button></div>
+        </div>
+        <div class="portal-form-grid">
+          <div class="portal-field full"><label for="accountEmail">GMAIL / TÊN TÀI KHOẢN</label><input id="accountEmail" type="text" placeholder="you@gmail.com hoặc tên tài khoản" autocomplete="username"></div>
+          <div class="portal-field full"><label for="accountPassword">MẬT KHẨU</label><input id="accountPassword" type="password" placeholder="Mật khẩu tài khoản" autocomplete="current-password"></div>
+        </div>
+        <div id="accountAdminFields" class="portal-form-grid portal-hidden" style="margin-top:15px">
+          <div class="portal-field"><label for="accountAdminCode">MÃ ADMIN 8 SỐ</label><input id="accountAdminCode" inputmode="numeric" maxlength="8" placeholder="••••••••"></div>
+          <div class="portal-field"><label for="accountOtp">GMAIL OTP</label><input id="accountOtp" inputmode="numeric" maxlength="8" placeholder="Mã OTP Admin"></div>
+        </div>
+        <div class="portal-actions">
+          <button class="portal-submit" id="accountSubmit" type="submit">ĐĂNG NHẬP</button>
+          <button class="portal-secondary" id="openGenerator" type="button">MỞ BOT GENERATOR ↗</button>
+        </div>
+        <div class="portal-note" id="accountPreviewNote" role="status" aria-live="polite">Bản giao diện: hệ thống tài khoản chưa kết nối backend.</div>
+        <div class="portal-foot">🔒 Bản xem trước chưa gửi hoặc lưu mật khẩu/OTP. Không nhập mật khẩu thật cho đến khi backend được triển khai.</div>
+      </form>
+    </section>
+
     <section class="card" id="generatorPanel" style="display:none">
       <p class="intro">Điền thông tin server và tài khoản bot. Nhấn hoàn tất để tạo <b>toàn bộ mã bot.js</b> đã được điền sẵn cấu hình.</p>
       <form id="configForm" novalidate>
@@ -78,7 +102,7 @@ OMMUNITY</p></div></div><span style="font-size:11px;color:#a4ed78;border:1px sol
       </form>
       <div class="steps"><b>Cách dùng:</b><br>1. Nhấn <code>SAO CHÉP LỆNH CÀI ĐẶT (1 LẦN)</code> rồi dán vào Termux.<br>2. Trình cài tự tạo thư mục bot riêng, lưu <code>bot.js</code>, cài Mineflayer và tạo lệnh kích hoạt.<br>3. Từ lần sau, chỉ cần mở Termux và nhập mã kích hoạt hiện trên web rồi nhấn Enter — không cần <code>cd</code>, không cần dán lại mã nguồn.<br>4. Mỗi bot có mã riêng. Tạo bot khác không ghi đè bot đang có.</div>
     </section>
-    <div class="generator-head"><b style="color:#a4ed78">BOT CONFIG GENERATOR</b><button type="button" id="backToPortal">← TÀI KHOẢN</button></div>
+    <div class="generator-head" id="generatorHead" style="display:none"><b style="color:#a4ed78">BOT CONFIG GENERATOR</b><button type="button" id="backToPortal">← TÀI KHOẢN</button></div>
     <div class="footer">MCBOT Community · Community-made project · Không liên kết với Mojang/Microsoft</div>
   </main>
 <script>
@@ -281,9 +305,9 @@ OMMUNITY</p></div></div><span style="font-size:11px;color:#a4ed78;border:1px sol
  tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
  document.getElementById('requestEmailOtp').addEventListener('click',()=>{note.classList.remove('ok');note.textContent='Nút gửi OTP chỉ là giao diện demo. Chưa có dịch vụ email/backend nên chưa gửi thư.'});
  document.getElementById('accountPreviewForm').addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');note.textContent='Đây mới là giao diện. Chưa có backend nên không tạo tài khoản, không đăng nhập và không gửi OTP.'});
- const portal=document.getElementById('accountPortal'), generator=document.getElementById('generatorPanel');
- document.getElementById('openGenerator').addEventListener('click',()=>{portal.style.display='none';generator.style.display='block';generator.scrollIntoView({behavior:'smooth',block:'start'})});
- document.getElementById('backToPortal').addEventListener('click',()=>{generator.style.display='none';portal.style.display='block';portal.scrollIntoView({behavior:'smooth',block:'start'})});
+ const portal=document.getElementById('accountPortal'), generator=document.getElementById('generatorPanel'), generatorHead=document.getElementById('generatorHead');
+ document.getElementById('openGenerator').addEventListener('click',()=>{portal.style.display='none';generator.style.display='block';generatorHead.style.display='flex';generator.scrollIntoView({behavior:'smooth',block:'start'})});
+ document.getElementById('backToPortal').addEventListener('click',()=>{generator.style.display='none';generatorHead.style.display='none';portal.style.display='block';portal.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
 </script>
 </body>
