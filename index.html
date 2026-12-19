@@ -29,11 +29,35 @@
     .portal-note{font-size:13px;color:#e7c66a;min-height:22px;margin-top:14px}.portal-note.ok{color:#a4ed78}.portal-foot{font-size:12px;color:#8eaa91;margin-top:12px}.portal-hidden{display:none!important}
     .generator-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.generator-head button{border:1px solid #426b47;background:#203b26;color:#dff0dc;border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer}
     @media(max-width:620px){.portal-hero{grid-template-columns:1fr}.portal-form-grid{grid-template-columns:1fr}.portal-field.full{grid-column:auto}.portal-actions{grid-template-columns:1fr}.portal-tabs{gap:6px}.portal-tabs button{min-height:58px;padding:10px 5px;font-size:12px}.brand{margin-top:0}}
+
+    .brand-main{display:flex;align-items:center;gap:13px;min-width:0}
+    .menu-toggle{flex:0 0 auto;width:48px;height:48px;border:1px solid #426b47;border-radius:12px;background:#203b26;color:#dff0dc;font-size:25px;cursor:pointer}
+    .site-menu{position:absolute;z-index:20;right:0;top:82px;width:min(320px,calc(100vw - 32px));padding:20px;border:1px solid #426b47;border-radius:16px;background:linear-gradient(155deg,#172d1d,#0b170e);box-shadow:0 18px 50px #000b}
+    .site-menu[hidden]{display:none}
+    .menu-title{font-size:18px;font-weight:950;color:#a4ed78}
+    .menu-creator{font-size:13px;color:#a9c0aa;margin-top:3px}
+    .menu-language-label{font-size:12px;font-weight:850;color:#dff0dc;margin-top:20px;margin-bottom:9px}
+    .menu-language{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .menu-lang{min-height:42px;border:1px solid #426b47;border-radius:9px;background:#14271a;color:#dff0dc;font-weight:800;cursor:pointer}
+    .menu-lang.active{background:#a4ed78;color:#102414;border-color:#a4ed78}
+    .menu-troll{margin-top:18px;padding-top:14px;border-top:1px solid #34563a;color:#a4ed78;font-weight:900;text-align:center}
+    @media(max-width:620px){.brand{gap:10px}.brand-main{gap:10px}.menu-toggle{width:44px;height:44px}}
+
 </style>
 </head>
 <body>
   <main class="wrap">
-    <header class="brand"><div class="logo">M</div><div><h1>MCBOT COMMUNITY</h1><p>JAVA EDITION · MULTI-SERVER CONFIG GENERATOR</p></div></header>
+    <header class="brand"><div class="brand-main"><div class="logo">M</div><div><h1>MCBOT COMMUNITY</h1><p>JAVA EDITION · MULTI-SERVER CONFIG GENERATOR</p></div></div><button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Open menu">☰</button></header>
+    <aside class="site-menu" id="siteMenu" hidden>
+      <div class="menu-title" id="menuTitle">Minecraftbot Creator</div>
+      <div class="menu-creator">astrofracquant</div>
+      <div class="menu-language-label" id="menuLanguageLabel">Language / Ngôn ngữ</div>
+      <div class="menu-language">
+        <button type="button" class="menu-lang active" data-lang="vi">Tiếng Việt</button>
+        <button type="button" class="menu-lang" data-lang="en">English</button>
+      </div>
+      <div class="menu-troll" id="menuTroll">Đọc là gay</div>
+    </aside>
 
     <section class="portal" id="accountPortal">
       <div class="portal-hero">
@@ -316,6 +340,43 @@
  const portal=document.getElementById('accountPortal'), generator=document.getElementById('generatorPanel'), generatorHead=document.getElementById('generatorHead');
 
  document.getElementById('backToPortal').addEventListener('click',()=>{generator.style.display='none';generatorHead.style.display='none';portal.style.display='block';portal.scrollIntoView({behavior:'smooth',block:'start'})});
+})();
+</script>
+
+<script>
+(function(){
+ const menu=document.getElementById('siteMenu');
+ const toggle=document.getElementById('menuToggle');
+ const title=document.getElementById('menuTitle');
+ const languageLabel=document.getElementById('menuLanguageLabel');
+ const troll=document.getElementById('menuTroll');
+ const langButtons=[...document.querySelectorAll('[data-lang]')];
+ const copy={
+  vi:{title:'Minecraftbot Creator',language:'Ngôn ngữ',troll:'Đọc là gay',open:'Mở menu',close:'Đóng menu'},
+  en:{title:'Minecraftbot Creator',language:'Language',troll:'If you read this, you are gay',open:'Open menu',close:'Close menu'}
+ };
+ let language='vi';
+ function setLanguage(next){
+  language=next;
+  title.textContent=copy[next].title;
+  languageLabel.textContent=copy[next].language;
+  troll.textContent=copy[next].troll;
+  langButtons.forEach(button=>button.classList.toggle('active',button.dataset.lang===next));
+  document.documentElement.lang=next;
+ }
+ toggle.addEventListener('click',()=>{
+  const opening=menu.hidden;
+  menu.hidden=!opening;
+  toggle.setAttribute('aria-expanded',String(opening));
+  toggle.setAttribute('aria-label',opening?copy[language].close:copy[language].open);
+ });
+ langButtons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
+ document.addEventListener('click',event=>{
+  if(!menu.hidden&&!menu.contains(event.target)&&!toggle.contains(event.target)){
+   menu.hidden=true;toggle.setAttribute('aria-expanded','false');
+  }
+ });
+ setLanguage('vi');
 })();
 </script>
 </body>
