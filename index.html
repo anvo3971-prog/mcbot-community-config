@@ -23,7 +23,7 @@
     .portal-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 22px}
     .portal-tabs button{min-height:62px;border:1px solid #426b47;border-radius:13px;padding:14px 10px;background:#14271a;color:#c4d9c3;font-size:clamp(13px,2vw,16px);font-weight:900;letter-spacing:.04em;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
     .portal-tabs button.active{background:linear-gradient(135deg,#a4ed78,#4fbd60);border-color:#a4ed78;color:#102414;box-shadow:0 7px 22px #79db6540}.portal-tabs button:active,.portal-submit:active,.portal-secondary:active{transform:translateY(1px)}
-    .music-card{margin:-5px 0 22px;padding:14px;border:1px solid #345b3b;border-radius:15px;background:linear-gradient(135deg,#12271a,#0d1c14);display:grid;gap:10px}.music-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.music-title{font-weight:900;color:#dff5d9;letter-spacing:.04em}.music-subtitle{font-size:12px;color:#9fba9e}.music-button{min-height:42px;border:1px solid #5b9458;border-radius:10px;padding:9px 15px;background:#24472b;color:#e8ffe4;font-weight:850;cursor:pointer}.music-frame{position:fixed;left:-9999px;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}.music-frame-wrap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.music-frame-wrap:empty{display:none}
+    .music-card{margin:-5px 0 22px;padding:14px;border:1px solid #345b3b;border-radius:15px;background:linear-gradient(135deg,#12271a,#0d1c14);display:grid;gap:10px}.music-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.music-title{font-weight:900;color:#dff5d9;letter-spacing:.04em}.music-subtitle{font-size:12px;color:#9fba9e}.music-button{min-height:42px;border:1px solid #5b9458;border-radius:10px;padding:9px 15px;background:#24472b;color:#e8ffe4;font-weight:850;cursor:pointer}.music-frame{position:fixed;left:-9999px;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}.music-frame-wrap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.music-frame-wrap:empty{display:none}.tiktok-support{margin:-8px 0 22px;padding:14px 16px;border:1px solid #4b684b;border-radius:15px;background:linear-gradient(135deg,#1b2c20,#111e15);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tiktok-support-copy{display:grid;gap:2px}.tiktok-support-title{font-weight:900;color:#e5f6df}.tiktok-support-subtitle{font-size:12px;color:#a9c0aa}.tiktok-support-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:1px solid #5b9458;border-radius:10px;background:#24472b;color:#e8ffe4;text-decoration:none;font-weight:900}.tiktok-support-link:active{transform:translateY(1px)}
     .portal-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.portal-field{display:flex;flex-direction:column;gap:7px}.portal-field.full{grid-column:1/-1}.portal-field label{font-size:12px;color:#cfe2ce;font-weight:850;letter-spacing:.04em}.portal-field input{min-height:52px;padding:14px;border-radius:11px}
     .portal-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}.portal-actions>.portal-submit{display:block;width:100%;min-width:0;grid-column:1/-1}.portal-submit,.portal-secondary{min-height:58px;border-radius:12px;padding:15px 18px;font-size:15px;font-weight:950;letter-spacing:.035em;cursor:pointer}
     .portal-submit{border:0;background:linear-gradient(135deg,#a4ed78,#4fbd60);color:#102414;box-shadow:0 8px 24px #5cbf5540}.portal-secondary{border:1px solid #3b6041;background:#203a26;color:#dff0dc}
@@ -75,6 +75,13 @@
           <button type="button" class="music-button" id="minecraftMusicToggle">BẬT NHẠC</button>
         </div>
         <div class="music-frame-wrap" id="minecraftMusicPlayer"></div>
+      </div>
+      <div class="tiktok-support">
+        <div class="tiktok-support-copy">
+          <div class="tiktok-support-title">♥ ỦNG HỘ KÊNH TIKTOK</div>
+          <div class="tiktok-support-subtitle">Theo dõi và ủng hộ creator nhé: @ken213buf</div>
+        </div>
+        <a class="tiktok-support-link" href="https://www.tiktok.com/@ken213buf" target="_blank" rel="noopener noreferrer">FOLLOW TIKTOK ↗</a>
       </div>
       <form id="accountPreviewForm" novalidate>
         <div class="portal-form-grid">
