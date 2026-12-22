@@ -85,7 +85,7 @@
       </div>
       <form id="accountPreviewForm" novalidate>
         <div class="portal-form-grid">
-          <div class="portal-field full"><label for="accountEmail">GMAIL / TÊN TÀI KHOẢN</label><input id="accountEmail" type="text" placeholder="Gmail hoặc tên tài khoản" autocomplete="username"></div>
+          <div class="portal-field full"><label for="accountEmail">GMAIL / TÊN TÀI KHOẢN</label><input id="accountEmail" type="text" placeholder="Gmail khi đăng ký · tên tài khoản khi đăng nhập" autocomplete="username"></div>
           <div id="accountLoginPasswordField" class="portal-field full"><label for="accountPassword">MẬT KHẨU TÀI KHOẢN</label><input id="accountPassword" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password"></div>
         </div>
         <div id="accountLoginOtpField" class="portal-form-grid" style="margin-top:15px">
@@ -93,8 +93,8 @@
           <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestLoginOtp">GỬI MÃ OTP</button></div>
         </div>
         <div id="accountRegisterFields" class="portal-form-grid portal-hidden" style="margin-top:15px">
-          <div class="portal-field full"><label for="accountDisplayName">TÊN HIỂN THỊ</label><input id="accountDisplayName" placeholder="Tên thành viên" autocomplete="nickname"></div>
-          <div class="portal-field full"><label for="accountDiscordId">DISCORD USER ID</label><input id="accountDiscordId" inputmode="numeric" placeholder="Discord User ID"></div>
+          <div class="portal-field full"><label for="accountGeneratedUsername">TÊN TÀI KHOẢN TỰ ĐỘNG</label><input id="accountGeneratedUsername" placeholder="Tự lấy từ Gmail" autocomplete="off" readonly><span class="hint">Tên được lấy từ phần trước @ và bỏ các chữ số ở cuối. Dùng tên này cùng mật khẩu để đăng nhập.</span></div>
+          <div class="portal-field full"><label for="accountDiscordId">DISCORD USER ID</label><input id="accountDiscordId" inputmode="numeric" placeholder="Discord User ID" required aria-required="true"></div>
           <div class="portal-field"><label for="accountRegisterPassword">MẬT KHẨU</label><input id="accountRegisterPassword" type="password" placeholder="Tạo mật khẩu" autocomplete="new-password"></div>
           <div class="portal-field"><label for="accountRegisterPasswordConfirm">XÁC NHẬN MẬT KHẨU</label><input id="accountRegisterPasswordConfirm" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password"></div>
           <div class="portal-field"><label for="accountRegisterOtp">GMAIL OTP · 8 SỐ</label><input id="accountRegisterOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP" autocomplete="one-time-code"></div>
@@ -343,7 +343,7 @@
 </script>
 <script>
 (function(){
- const tabs=[...document.querySelectorAll('[data-account-mode]')], reg=document.getElementById('accountRegisterFields'), admin=document.getElementById('accountAdminFields'), loginOtp=document.getElementById('accountLoginOtpField'), loginPassword=document.getElementById('accountLoginPasswordField'), email=document.getElementById('accountEmail'), submit=document.getElementById('accountSubmit'), note=document.getElementById('accountPreviewNote');
+ const tabs=[...document.querySelectorAll('[data-account-mode]')], reg=document.getElementById('accountRegisterFields'), admin=document.getElementById('accountAdminFields'), loginOtp=document.getElementById('accountLoginOtpField'), loginPassword=document.getElementById('accountLoginPasswordField'), email=document.getElementById('accountEmail'), submit=document.getElementById('accountSubmit'), note=document.getElementById('accountPreviewNote'), generatedUsername=document.getElementById('accountGeneratedUsername'), discordId=document.getElementById('accountDiscordId');
  const musicCard=document.getElementById('minecraftMusicCard'), musicPlayer=document.getElementById('minecraftMusicPlayer'), musicButton=document.getElementById('minecraftMusicToggle');
  const musicPlaylist='aBkTkxKDduc,Gpd85y_iTxY,DZ47H84Bc_Q,atgjKEgSqSU';
  function stopMusic(){musicPlayer.replaceChildren();musicButton.textContent=window.mcbotTranslate('BẬT NHẠC',window.mcbotLanguage||'vi');musicButton.setAttribute('aria-pressed','false')}
@@ -362,12 +362,12 @@
  });
  let mode='login';
  function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));reg.classList.toggle('portal-hidden',mode!=='register');admin.classList.toggle('portal-hidden',mode!=='admin');loginOtp.classList.toggle('portal-hidden',mode!=='login');loginPassword.classList.toggle('portal-hidden',mode!=='login');email.closest('.portal-form-grid').classList.toggle('portal-hidden',mode==='admin');musicCard.classList.remove('portal-hidden');submit.textContent=window.mcbotTranslate(mode==='login'?'ĐĂNG NHẬP':mode==='register'?'TẠO TÀI KHOẢN':'XÁC MINH ADMIN',window.mcbotLanguage||'vi');note.classList.remove('ok');note.textContent=window.mcbotTranslate('Bản xem trước: '+(mode==='login'?'có thể chọn mật khẩu hoặc OTP':mode==='register'?'đăng ký tài khoản bằng mật khẩu và Gmail OTP':'Admin chỉ xác minh bằng OTP gửi đến Gmail quản trị')+'. Backend gửi và kiểm tra OTP chưa được kết nối.',window.mcbotLanguage||'vi')}
- tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
+ tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));\n  function updateGeneratedUsername(){const value=email.value.trim().toLowerCase();if(!value.includes('@')){generatedUsername.value='';return}const local=value.split('@')[0];generatedUsername.value=local.replace(/[0-9]+$/,'')}\n  email.addEventListener('input',updateGeneratedUsername);
  function otpDemo(target){note.classList.remove('ok');note.textContent=window.mcbotTranslate('Đã thiết kế nút gửi OTP cho '+target+', nhưng website chưa có backend/email service nên hiện tại chưa thể gửi thư thật.',window.mcbotLanguage||'vi')}
  document.getElementById('requestLoginOtp').addEventListener('click',()=>otpDemo(email.value||'Gmail tài khoản'));
  document.getElementById('requestEmailOtp').addEventListener('click',()=>otpDemo(email.value||'Gmail đăng ký'));
  document.getElementById('requestAdminOtp').addEventListener('click',()=>otpDemo('anvo3971@gmail.com'));
- document.getElementById('accountPreviewForm').addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');note.textContent=window.mcbotTranslate('Đây mới là giao diện. Backend chưa kết nối nên chưa thể đăng nhập, tạo tài khoản hoặc xác minh Admin.',window.mcbotLanguage||'vi')});
+ document.getElementById('accountPreviewForm').addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');if(mode==='register'){updateGeneratedUsername();if(!/^[^\\s@]+@gmail\\.com$/i.test(email.value.trim())){note.textContent='Vui lòng nhập địa chỉ Gmail hợp lệ.';return}if(!generatedUsername.value){note.textContent='Không thể tạo tên tài khoản từ Gmail này.';return}if(!discordId.value.trim()){note.textContent='Discord User ID là bắt buộc để khôi phục tài khoản.';discordId.focus();return}if(document.getElementById('accountRegisterPassword').value!==document.getElementById('accountRegisterPasswordConfirm').value){note.textContent='Hai mật khẩu không khớp.';return}}note.textContent=window.mcbotTranslate('Đây mới là giao diện. Backend chưa kết nối nên chưa thể đăng nhập, tạo tài khoản hoặc xác minh Admin.',window.mcbotLanguage||'vi')});
  const portal=document.getElementById('accountPortal'), generator=document.getElementById('generatorPanel'), generatorHead=document.getElementById('generatorHead');
 
  document.getElementById('backToPortal').addEventListener('click',()=>{generator.style.display='none';generatorHead.style.display='none';portal.style.display='block';portal.scrollIntoView({behavior:'smooth',block:'start'})});
@@ -388,11 +388,11 @@
  ['Gmail tài khoản','Account email'],['Gmail đăng ký','Registration email'],
  ['Đăng nhập, tạo tài khoản hoặc truy cập khu vực quản trị.','Log in, create an account, or access the admin area.'],
  ['Khu vực tài khoản','Account area'],['ĐĂNG NHẬP','LOG IN'],['ĐĂNG KÝ','REGISTER'],
- ['GMAIL / TÊN TÀI KHOẢN','EMAIL / USERNAME'],['Gmail hoặc tên tài khoản','Email or username'],
+ ['GMAIL / TÊN TÀI KHOẢN','EMAIL / USERNAME'],['Gmail khi đăng ký · tên tài khoản khi đăng nhập','Gmail to register · username to log in'], 
  ['MẬT KHẨU TÀI KHOẢN','ACCOUNT PASSWORD'],['Nhập mật khẩu','Enter your password'],
  ['ĐĂNG NHẬP BẰNG OTP · 8 SỐ','LOG IN WITH OTP · 8 DIGITS'],['Nhập mã OTP','Enter OTP code'],
- ['GỬI MÃ OTP','SEND OTP'],['TÊN HIỂN THỊ','DISPLAY NAME'],['Tên thành viên','Display name'],
- ['DISCORD USER ID','DISCORD USER ID'],['Tạo mật khẩu','Create a password'],['XÁC NHẬN MẬT KHẨU','CONFIRM PASSWORD'],
+ ['GỬI MÃ OTP','SEND OTP'],['TÊN TÀI KHOẢN TỰ ĐỘNG','AUTO-GENERATED USERNAME'],['Tự lấy từ Gmail','Generated from Gmail'],['Tên được lấy từ phần trước @ và bỏ các chữ số ở cuối. Dùng tên này cùng mật khẩu để đăng nhập.','Username is derived from the part before @ with trailing digits removed. Use it with your password to log in.'], 
+ ['DISCORD USER ID','DISCORD USER ID'],['Discord User ID là bắt buộc để khôi phục tài khoản.','Discord User ID is required for account recovery.'], ['Tạo mật khẩu','Create a password'],['XÁC NHẬN MẬT KHẨU','CONFIRM PASSWORD'],
  ['Nhập lại mật khẩu','Re-enter your password'],['GMAIL OTP · 8 SỐ','EMAIL OTP · 8 DIGITS'],
  ['ADMIN OTP · 8 SỐ','ADMIN OTP · 8 DIGITS'],['Nhập mã OTP Admin','Enter admin OTP'],
  ['GỬI MÃ ADMIN OTP','SEND ADMIN OTP'],['Mã Admin được gửi đến email quản trị đã cấu hình:','Admin code will be sent to the configured administrator email:'],
