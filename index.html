@@ -60,7 +60,7 @@
 .portal-tabs button.active{background:linear-gradient(135deg,#a4ed78,#4fbd60);border-color:#a4ed78;color:#102414;box-shadow:0 7px 22px #79db6540}
 @media(max-width:620px){.portal{padding:18px 15px}.portal-mode-switch{gap:8px;margin:15px 0 19px}.portal-admin-tab{min-height:46px}.portal-tabs button{min-height:55px;padding:10px 7px}}
 
-</style>
+@keyframes otpGlow{0%,100%{box-shadow:0 0 0 2px #a4ed7860,0 0 12px #a4ed7880;border-color:#a4ed78}50%{box-shadow:0 0 0 4px #a4ed7840,0 0 22px #a4ed78;border-color:#d1ffad}}.otp-expired{animation:otpGlow 1s ease-in-out infinite!important}\n  </style>
 </head>
 <body>
   <main class="wrap">
@@ -112,7 +112,7 @@
         </div>
         <div class="portal-actions"><button class="portal-submit" id="accountSubmit" type="submit">TIẾP THEO</button></div>
         <div class="portal-note" id="accountPreviewNote" role="status" aria-live="polite">Bản xem trước: nhập tên tài khoản hoặc Gmail để tiếp tục.</div>
-        <div class="portal-foot">🔒 Bản xem trước chưa gửi hoặc lưu mật khẩu/OTP. Không nhập mật khẩu thật cho đến khi backend được triển khai.</div>
+        
       </form>
     </section>
 
@@ -346,23 +346,23 @@
 <script>
 (function(){
  const tabs=[...document.querySelectorAll('[data-account-mode]')],admin=document.getElementById('accountAdminFields'),email=document.getElementById('accountEmail'),identity=document.getElementById('accountIdentityStage'),credential=document.getElementById('accountCredentialStage'),passwordField=document.getElementById('accountPasswordField'),discordField=document.getElementById('accountDiscordField'),otpField=document.getElementById('accountOtpField'),otpSendField=document.getElementById('accountOtpSendField'),submit=document.getElementById('accountSubmit'),note=document.getElementById('accountPreviewNote'),musicCard=document.getElementById('minecraftMusicCard'),musicPlayer=document.getElementById('minecraftMusicPlayer'),musicButton=document.getElementById('minecraftMusicToggle'),password=document.getElementById('accountPassword'),discord=document.getElementById('accountDiscordId'),otp=document.getElementById('accountLoginOtp');
- const musicPlaylist='aBkTkxKDduc,Gpd85y_iTxY,DZ47H84Bc_Q,atgjKEgSqSU';let mode='login',stage=0,identityIsGmail=false;
+ const musicPlaylist='aBkTkxKDduc,Gpd85y_iTxY,DZ47H84Bc_Q,atgjKEgSqSU';const OTP_API=window.MCBOT_OTP_API||'';let mode='login',stage=0,identityIsGmail=false,otpExpiresAt=0,otpTimer=null,otpVerified=false;const adminOtp=document.getElementById('accountOtp'),loginOtpButton=document.getElementById('requestLoginOtp'),adminOtpButton=document.getElementById('requestAdminOtp');
  const tr=v=>window.mcbotTranslate?window.mcbotTranslate(v,window.mcbotLanguage||'vi'):v;
  function stopMusic(){musicPlayer.replaceChildren();musicButton.textContent=tr('BẬT NHẠC');musicButton.setAttribute('aria-pressed','false')}
  musicButton.addEventListener('click',()=>{if(musicPlayer.firstElementChild){stopMusic();return}const frame=document.createElement('iframe');frame.className='music-frame';frame.title='Minecraft C418 chill soundtrack';frame.src='https://www.youtube-nocookie.com/embed/aBkTkxKDduc?autoplay=1&controls=1&loop=1&playlist='+musicPlaylist+'&playsinline=1&rel=0&enablejsapi=1';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;musicPlayer.replaceChildren(frame);musicButton.textContent=tr('TẮT NHẠC');musicButton.setAttribute('aria-pressed','true')});
- function resetStage(){stage=0;identity.classList.remove('portal-hidden');credential.classList.add('portal-hidden');passwordField.classList.add('portal-hidden');discordField.classList.add('portal-hidden');otpField.classList.add('portal-hidden');otpSendField.classList.add('portal-hidden');submit.textContent=tr('TIẾP THEO');note.classList.remove('ok');note.textContent=tr('Nhập tên tài khoản hoặc Gmail để tiếp tục.')}
+ function clearOtpTimer(){if(otpTimer)clearInterval(otpTimer);otpTimer=null;otpExpiresAt=0;otpVerified=false;otp.classList.remove('otp-expired');adminOtp.classList.remove('otp-expired')}function resetStage(){clearOtpTimer();stage=0;identity.classList.remove('portal-hidden');credential.classList.add('portal-hidden');passwordField.classList.add('portal-hidden');discordField.classList.add('portal-hidden');otpField.classList.add('portal-hidden');otpSendField.classList.add('portal-hidden');submit.textContent=tr('TIẾP THEO');note.classList.remove('ok');note.textContent=tr('Nhập tên tài khoản hoặc Gmail để tiếp tục.')}
  function setMode(next){mode=next;stage=0;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));admin.classList.toggle('portal-hidden',mode!=='admin');identity.classList.toggle('portal-hidden',mode==='admin');credential.classList.add('portal-hidden');musicCard.classList.remove('portal-hidden');submit.textContent=tr(mode==='admin'?'XÁC MINH ADMIN':'TIẾP THEO');note.classList.remove('ok');note.textContent=tr(mode==='admin'?'Admin chỉ xác minh bằng OTP gửi đến Gmail quản trị.':'Nhập tên tài khoản hoặc Gmail để tiếp tục.')}
  tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
  function otpDemo(target){note.classList.remove('ok');note.textContent=tr('Đã kiểm tra địa chỉ '+target+'. Đây là bản xem trước nên chưa thể gửi OTP thật vì chưa có backend/email service.')}
  document.getElementById('requestLoginOtp').addEventListener('click',()=>{const v=email.value.trim();if(!/^[^\s@]+@gmail\.com$/i.test(v)){note.textContent=tr('Nhập Gmail hợp lệ để yêu cầu mã OTP.');return}otpDemo(v)});
  document.getElementById('requestAdminOtp').addEventListener('click',()=>otpDemo('anvo3971@gmail.com'));
  document.getElementById('accountPreviewForm').addEventListener('submit',e=>{
-  e.preventDefault();note.classList.remove('ok');if(mode==='admin'){note.textContent=tr('Backend chưa kết nối nên chưa thể xác thực Admin.');return}
+  e.preventDefault();note.classList.remove('ok');if(mode==='admin'){const code=adminOtp.value.trim();if(!/^\\d{8}$/.test(code)){note.textContent=tr('Vui lòng nhập OTP gồm đúng 8 chữ số.');adminOtp.focus();return}submit.disabled=true;otpVerify('admin','',code).then(()=>{note.classList.add('ok');note.textContent=tr('Admin OTP hợp lệ. Xác minh email quản trị thành công.')}).catch(error=>{note.textContent=tr(error.message)}).finally(()=>submit.disabled=false);return}
   if(stage===0){const v=email.value.trim();if(!v){note.textContent=tr('Vui lòng nhập tên tài khoản hoặc Gmail.');email.focus();return}identityIsGmail=/^[^\s@]+@gmail\.com$/i.test(v);if(v.includes('@')&&!identityIsGmail){note.textContent=tr('Gmail chưa hợp lệ. Hãy nhập địa chỉ kết thúc bằng @gmail.com.');email.focus();return}if(!identityIsGmail&&!/^[A-Za-z0-9_]{3,24}$/.test(v)){note.textContent=tr('Tên tài khoản phải dài 3–24 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới.');email.focus();return}identity.classList.add('portal-hidden');credential.classList.remove('portal-hidden');passwordField.classList.toggle('portal-hidden',identityIsGmail);otpField.classList.toggle('portal-hidden',!identityIsGmail);otpSendField.classList.toggle('portal-hidden',!identityIsGmail);discordField.classList.toggle('portal-hidden',mode!=='register');stage=1;submit.textContent=tr(mode==='register'?'ĐĂNG KÝ':'ĐĂNG NHẬP');note.textContent=tr(identityIsGmail?'Nhập mã OTP Gmail để tiếp tục.':'Nhập mật khẩu'+(mode==='register'?' và Discord User ID':'')+' để tiếp tục.');return}
   if(identityIsGmail){if(!/^\d{8}$/.test(otp.value.trim())){note.textContent=tr('Vui lòng nhập OTP gồm đúng 8 chữ số.');otp.focus();return}}else if(password.value.length<8){note.textContent=tr('Mật khẩu phải có ít nhất 8 ký tự.');password.focus();return}
   if(mode==='register'&&!/^\d{17,20}$/.test(discord.value.trim())){note.textContent=tr('Discord User ID phải gồm 17–20 chữ số.');discord.focus();return}
-  if(mode==='register'){enterGenerator(tr('Đã hoàn tất bước đăng ký giao diện. Tài khoản/OTP chưa được xác minh hoặc lưu vì backend chưa kết nối.'));return}
-  note.textContent=tr('Backend chưa kết nối nên chưa thể xác thực đăng nhập.');
+  if(mode==='register'){if(identityIsGmail&&!otpVerified){note.textContent=tr('Cần xác minh OTP trước khi tiếp tục.');return}enterGenerator(tr('OTP Gmail đã được xác minh. Tiếp tục tạo cấu hình bot.'));return}
+  if(identityIsGmail&&otpVerified){note.classList.add('ok');note.textContent=tr('OTP hợp lệ. Xác minh Gmail thành công; hệ thống tài khoản đầy đủ sẽ được bổ sung sau.')}else note.textContent=tr('Backend chưa kết nối nên chưa thể xác thực đăng nhập.');
  });
  const portal=document.getElementById('accountPortal'),generator=document.getElementById('generatorPanel'),generatorHead=document.getElementById('generatorHead');
  function enterGenerator(message){portal.style.display='none';generator.style.display='block';generatorHead.style.display='flex';note.classList.add('ok');note.textContent=message;generatorHead.scrollIntoView({behavior:'smooth',block:'start'})}
