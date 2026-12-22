@@ -96,33 +96,22 @@
         <a class="tiktok-support-link" href="https://www.tiktok.com/@mcbotvn.an13?_r=1&_t=ZS-9CRW5WBk2pm" target="_blank" rel="noopener noreferrer">FOLLOW TIKTOK ↗</a>
       </div>
       <form id="accountPreviewForm" novalidate>
-        <div class="portal-form-grid">
-          <div class="portal-field full"><label for="accountEmail">GMAIL / TÊN TÀI KHOẢN</label><input id="accountEmail" type="text" placeholder="Gmail khi đăng ký · tên tài khoản khi đăng nhập" autocomplete="username"></div>
-          <div id="accountLoginPasswordField" class="portal-field full"><label for="accountPassword">MẬT KHẨU TÀI KHOẢN</label><input id="accountPassword" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password"></div>
+        <div class="portal-form-grid" id="accountIdentityStage">
+          <div class="portal-field full"><label for="accountEmail">TÊN TÀI KHOẢN / GMAIL</label><input id="accountEmail" type="text" placeholder="Nhập tên tài khoản hoặc Gmail" autocomplete="username" required></div>
         </div>
-        <div id="accountLoginOtpField" class="portal-form-grid" style="margin-top:15px">
-          <div class="portal-field"><label for="accountLoginOtp">ĐĂNG NHẬP BẰNG OTP · 8 SỐ</label><input id="accountLoginOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP" autocomplete="one-time-code"></div>
-          <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestLoginOtp">GỬI MÃ OTP</button></div>
-        </div>
-        <div id="accountRegisterFields" class="portal-form-grid portal-hidden" style="margin-top:15px">
-          <div class="portal-field full"><label for="accountRegisterUsername">TÊN TÀI KHOẢN</label><input id="accountRegisterUsername" type="text" placeholder="Nhập tên tài khoản, không cần Gmail" autocomplete="username" required><span class="hint">Tên này dùng để đăng nhập cùng mật khẩu; không cần thêm @gmail.com.</span></div>
-          <div class="portal-field full"><label for="accountRegisterEmail">GMAIL NHẬN MÃ OTP</label><input id="accountRegisterEmail" type="email" placeholder="example@gmail.com" autocomplete="email"></div>
-          <div class="portal-field full"><label for="accountDiscordId">DISCORD USER ID</label><input id="accountDiscordId" inputmode="numeric" placeholder="Discord User ID" required aria-required="true"></div>
-          <div class="portal-field"><label for="accountRegisterPassword">MẬT KHẨU</label><input id="accountRegisterPassword" type="password" placeholder="Tạo mật khẩu" autocomplete="new-password"></div>
-          <div class="portal-field"><label for="accountRegisterPasswordConfirm">XÁC NHẬN MẬT KHẨU</label><input id="accountRegisterPasswordConfirm" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password"></div>
-          <div class="portal-field"><label for="accountRegisterOtp">GMAIL OTP · 8 SỐ</label><input id="accountRegisterOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP" autocomplete="one-time-code"></div>
-          <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestEmailOtp">GỬI MÃ OTP</button></div>
+        <div id="accountCredentialStage" class="portal-form-grid portal-hidden" style="margin-top:15px">
+          <div class="portal-field full portal-hidden" id="accountPasswordField"><label for="accountPassword">MẬT KHẨU TÀI KHOẢN</label><input id="accountPassword" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password"></div>
+          <div class="portal-field full portal-hidden" id="accountDiscordField"><label for="accountDiscordId">DISCORD USER ID</label><input id="accountDiscordId" inputmode="numeric" placeholder="Discord User ID"></div>
+          <div class="portal-field full portal-hidden" id="accountOtpField"><label for="accountLoginOtp">GMAIL OTP · 8 SỐ</label><input id="accountLoginOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP" autocomplete="one-time-code"></div>
+          <div class="portal-field full portal-hidden" id="accountOtpSendField"><button type="button" class="portal-secondary" id="requestLoginOtp">GỬI MÃ OTP</button></div>
         </div>
         <div id="accountAdminFields" class="portal-form-grid portal-hidden" style="margin-top:15px">
           <div class="portal-field"><label for="accountOtp">ADMIN OTP · 8 SỐ</label><input id="accountOtp" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Nhập mã OTP Admin" autocomplete="one-time-code"></div>
           <div class="portal-field"><label>&nbsp;</label><button type="button" class="portal-secondary" id="requestAdminOtp">GỬI MÃ ADMIN OTP</button></div>
           <div class="portal-field full"><span class="hint">Mã Admin được gửi đến email quản trị đã cấu hình: anvo3971@gmail.com</span></div>
         </div>
-        <div class="portal-actions">
-          <button class="portal-submit" id="accountSubmit" type="submit">ĐĂNG NHẬP</button>
-
-        </div>
-        <div class="portal-note" id="accountPreviewNote" role="status" aria-live="polite">Bản giao diện: hệ thống tài khoản chưa kết nối backend.</div>
+        <div class="portal-actions"><button class="portal-submit" id="accountSubmit" type="submit">TIẾP THEO</button></div>
+        <div class="portal-note" id="accountPreviewNote" role="status" aria-live="polite">Bản xem trước: nhập tên tài khoản hoặc Gmail để tiếp tục.</div>
         <div class="portal-foot">🔒 Bản xem trước chưa gửi hoặc lưu mật khẩu/OTP. Không nhập mật khẩu thật cho đến khi backend được triển khai.</div>
       </form>
     </section>
@@ -163,196 +152,44 @@
     <div class="footer">MCBOT Community · Community-made project · Không liên kết với Mojang/Microsoft</div>
   </main>
 <script>
-  const BOT_TEMPLATE = "'use strict';\n\nconst net = require('node:net');\nconst mineflayer = require('mineflayer');\n\nconst config = /*__MCBOT_CONFIG__*/;\nif (!config || typeof config !== 'object' || Array.isArray(config)) {\n  console.error('[MCBOT] Cấu hình nhúng trong bot.js phải là một object JSON.');\n  process.exit(1);\n}\n\nconst required = ['host', 'port', 'username', 'ownerName'];\nconst missing = required.filter(key => config[key] === undefined || String(config[key]).trim() === '');\nif (missing.length) {\n  console.error('[MCBOT] Thiếu cấu hình:', missing.join(', '));\n  process.exit(1);\n}\nif (!Number.isInteger(Number(config.port)) || Number(config.port) < 1 || Number(config.port) > 65535) {\n  console.error('[MCBOT] Port phải nằm trong khoảng 1–65535.');\n  process.exit(1);\n}\nconst PASSWORD = String(config.serverPassword ?? '');\nif ((PASSWORD && /\\s/.test(PASSWORD)) || PASSWORD.length > 100) {\n  console.error('[MCBOT] Mật khẩu /login không được chứa khoảng trắng và tối đa 100 ký tự.');\n  process.exit(1);\n}\n\nconst HOST = String(config.host).trim();\nconst PORT = Number(config.port);\nconst USERNAME = String(config.username).trim();\nconst OWNER_NAME = String(config.ownerName).trim();\nconst OWNER = OWNER_NAME.toLowerCase();\nconst validMinecraftName = /^[A-Za-z0-9_]{3,16}$/;\nconst validHostname = HOST.length <= 253 && HOST.split('.').every(label =>\n  label.length >= 1 && label.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)\n);\nconst looksLikeIPv4 = /^\\d+(?:\\.\\d+){3}$/.test(HOST);\nif (net.isIP(HOST) === 0 && (!validHostname || looksLikeIPv4)) {\n  console.error('[MCBOT] Host phải là domain, IPv4 hoặc IPv6 hợp lệ.');\n  process.exit(1);\n}\nif (!validMinecraftName.test(USERNAME)) {\n  console.error('[MCBOT] Tên bot phải dài 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới.');\n  process.exit(1);\n}\nif (!validMinecraftName.test(OWNER_NAME)) {\n  console.error('[MCBOT] Tên chủ phải dài 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới.');\n  process.exit(1);\n}\nconst SURVIVAL_WORDS = ['survival', 'sinh ton'];\nconst ACCEPT_WORDS = ['accept', 'confirm', 'yes', 'agree', 'chap nhan', 'dong y', 'xac nhan', 'teleport'];\nconst delay = ms => new Promise(resolve => setTimeout(resolve, ms));\n\nfunction stripFormatting(value) {\n  return String(value ?? '').replace(/§[0-9a-fk-or]/gi, '').replace(/\\u00a7[0-9a-fk-or]/gi, '');\n}\n\nfunction normalize(value) {\n  return stripFormatting(value)\n    .normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase();\n}\n\nfunction itemText(item) {\n  if (!item) return '';\n  let nbt = '';\n  try { nbt = item.nbt ? JSON.stringify(item.nbt) : ''; } catch (_) {}\n  return normalize([item.name, item.displayName, item.customName, item.metadata, nbt].filter(Boolean).join(' '));\n}\n\nfunction parsePlayerCount(text) {\n  const source = normalize(text);\n  const hasPlayerContext = /\\b(?:players?|nguoi choi|online|dang choi)\\b/.test(source);\n  if (hasPlayerContext) {\n    const ratio = source.match(/\\b(\\d[\\d,]*)\\s*\\/\\s*(\\d[\\d,]*)\\b/);\n    if (ratio) return Number(ratio[1].replace(/,/g, ''));\n  }\n\n  const patterns = [\n    /\\b(?:online|dang choi)\\b[^0-9]{0,30}(\\d[\\d,]*)/g,\n    /(\\d[\\d,]*)[^0-9]{0,16}\\b(?:online|dang choi)\\b/g,\n    /\\b(?:players?|nguoi choi)\\b[^0-9]{0,30}(\\d[\\d,]*)/g,\n    /(\\d[\\d,]*)[^0-9]{0,16}\\b(?:players?|nguoi choi)\\b/g\n  ];\n\n  for (const pattern of patterns) {\n    const match = pattern.exec(source);\n    if (match) {\n      const count = Number(match[1].replace(/,/g, ''));\n      if (Number.isSafeInteger(count) && count >= 0) return count;\n    }\n  }\n  return null;\n}\n\nfunction windowSnapshot(window) {\n  if (!window || !Array.isArray(window.slots)) return '';\n  return window.slots.map((item, slot) => item ? `${slot}:${item.name}:${item.displayName}:${item.count}:${itemText(item).slice(0, 300)}` : `${slot}:_`).join('|');\n}\n\nfunction logWindow(window, label = 'GUI') {\n  console.log(\`\\n[MCBOT] \${label}: \${stripFormatting(window?.title ?? 'không có tiêu đề')}\`);\n  (window?.slots || []).forEach((item, slot) => {\n    if (!item) return;\n    const online = parsePlayerCount(itemText(item));\n    const onlineText = online === null ? '' : ' | online: ' + online;\n    console.log(\`  slot \${slot}: \${item.name} | \${stripFormatting(item.displayName || '')}\${onlineText} | x\${item.count}\`);\n  });\n  console.log('[MCBOT] Hết danh sách GUI.\\n');\n}\n\nlet bot;\nlet authPromptSeen = false;\nlet authConfirmed = false;\nconst authCommandsSent = new Set();\nlet authBlocked = false;\nlet lobbyStarted = false;\nlet lobbyStartPending = false;\nlet activeFlow = null; // null | 'spawn' | 'tpa'\nlet guiBusy = false;\nlet tpaCooldownUntil = 0;\nlet lastSpawnAttempt = 0;\n\nfunction sendChatSafely(text) {\n  try {\n    if (!bot || !bot.player) return false;\n    bot.chat(text);\n    return true;\n  } catch (error) {\n    console.log('[MCBOT] Không gửi được chat:', error.message);\n    return false;\n  }\n}\n\nfunction startLobbyOnce(reason) {\n  if (authBlocked) {\n    console.log('[MCBOT] Không mở la bàn vì xác thực đã bị server từ chối.');\n    return;\n  }\n  if (lobbyStarted || lobbyStartPending) return;\n  lobbyStartPending = true;\n  let attempts = 0;\n  const waitForReadyBot = () => {\n    if (lobbyStarted) {\n      lobbyStartPending = false;\n      return;\n    }\n    if (!bot?.entity || !bot?.player) {\n      attempts += 1;\n      if (attempts >= 30) {\n        lobbyStartPending = false;\n        console.log('[MCBOT] Đã xác thực nhưng bot chưa có entity/player sau 15 giây; không thể mở menu lobby. Kiểm tra trạng thái spawn/kết nối.');\n        return;\n      }\n      setTimeout(waitForReadyBot, 500);\n      return;\n    }\n    lobbyStarted = true;\n    lobbyStartPending = false;\n    console.log('[MCBOT] Bắt đầu AUTO SPAWN (' + reason + ').');\n    setTimeout(() => { void activateLobbyItem(); }, 1200);\n  };\n  waitForReadyBot();\n}\n\nfunction handleAuthMessage(message) {\n  const text = normalize(message);\n\n  if (authBlocked) return;\n\n  if (/gioi han.{0,40}tai khoan.{0,20}ip|tai khoan.{0,30}moi ip/.test(text)) {\n    authBlocked = true;\n    authCommandsSent.add('register');\n    console.log('[MCBOT] AUTH FAILED: IP ACCOUNT LIMIT REACHED.');\n    console.log('[MCBOT] Server đã từ chối đăng ký vì giới hạn tài khoản trên mỗi IP.');\n    console.log('[MCBOT] Dừng xác thực và không mở la bàn. Hãy dùng tài khoản đã đăng ký hoặc liên hệ quản trị viên server.');\n    return;\n  }\n  const looksRegister = /\\/register|please register|dang ky|register first/.test(text);\n  const looksLogin = /\\/login|please login|vui long dang nhap|hay dang nhap|not logged in/.test(text);\n\n  if (looksRegister && !authCommandsSent.has('register')) {\n    authPromptSeen = true;\n    if (!PASSWORD) {\n      console.log('[MCBOT] Server yêu cầu /register nhưng bạn chưa nhập serverPassword khi tạo bot.js. Hãy tạo lại bot.js với mật khẩu server rồi khởi động lại.');\n      return;\n    }\n    console.log('[MCBOT] Server yêu cầu đăng ký. Đang gửi /register (không in mật khẩu ra log).');\n    if (sendChatSafely(`/register ${PASSWORD} ${PASSWORD}`)) authCommandsSent.add('register');\n    else console.log('[MCBOT] Chưa gửi được /register; chờ prompt tiếp theo để thử lại.');\n    return;\n  }\n  if (looksLogin && !authCommandsSent.has('login')) {\n    authPromptSeen = true;\n    if (!PASSWORD) {\n      console.log('[MCBOT] Server yêu cầu /login nhưng bạn chưa nhập serverPassword khi tạo bot.js. Hãy tạo lại bot.js với mật khẩu server rồi khởi động lại.');\n      return;\n    }\n    console.log('[MCBOT] Server yêu cầu đăng nhập. Đang gửi /login (không in mật khẩu ra log).');\n    if (sendChatSafely(`/login ${PASSWORD}`)) authCommandsSent.add('login');\n    else console.log('[MCBOT] Chưa gửi được /login; chờ prompt tiếp theo để thử lại.');\n    return;\n  }\n\n  if (/logged in|login successful|dang nhap thanh cong|dang k[yi] thanh cong|successfully registered|you are now registered|da dang nhap/.test(text)) {\n    authConfirmed = true;\n    startLobbyOnce('server xác nhận xác thực');\n  }\n}\n\nasync function activateLobbyItem() {\n  if (!bot?.entity || !bot?.player) {\n    console.log('[MCBOT] Chưa thể mở menu: bot chưa spawn hoàn tất.');\n    return;\n  }\n  if (activeFlow || guiBusy) {\n    console.log('[MCBOT] Chưa mở menu: bot đang xử lý GUI khác (' + (activeFlow || 'guiBusy') + ').');\n    return;\n  }\n  if (Date.now() - lastSpawnAttempt < 5000) {\n    console.log('[MCBOT] Bỏ qua mở menu: đang trong thời gian chờ thử lại.');\n    return;\n  }\n\n  lastSpawnAttempt = Date.now();\n  activeFlow = 'spawn';\n  console.log('[MCBOT] Đang tìm Compass/Nether Star trong inventory...');\n\n  const items = bot.inventory?.items?.() || [];\n  const compass = items.find(item => item.name === 'compass');\n  const star = items.find(item => item.name === 'nether_star');\n  const lobbyItem = compass || star;\n\n  if (!lobbyItem) {\n    activeFlow = null;\n    const names = items.map(item => item.name + ' x' + item.count).join(', ') || '(inventory trống)';\n    console.log('[MCBOT] Không thấy Compass/Nether Star. Item hiện có: ' + names);\n    return;\n  }\n\n  try {\n    console.log('[MCBOT] Tìm thấy ' + lobbyItem.name + '; đang trang bị vào tay.');\n    await bot.equip(lobbyItem, 'hand');\n    await delay(350);\n    console.log('[MCBOT] Đang kích hoạt ' + lobbyItem.name + ' để mở menu lobby...');\n    bot.activateItem();\n    console.log('[MCBOT] Đã kích hoạt ' + lobbyItem.name + '; đang chờ GUI mở.');\n\n    setTimeout(() => {\n      if (activeFlow === 'spawn' && !guiBusy) {\n        console.log('[MCBOT] Đã dùng vật phẩm nhưng chưa nhận được GUI sau 6.5 giây. Kiểm tra item/menu hoặc dùng .gui.');\n        activeFlow = null;\n      }\n    }, 6500);\n  } catch (error) {\n    activeFlow = null;\n    console.log('[MCBOT] Không kích hoạt được item lobby:', error.message);\n  }\n}\n\nfunction findSurvivalSlot(window) {\n  const survival = [];\n  const counted = [];\n\n  (window?.slots || []).forEach((item, slot) => {\n    if (!item) return;\n    const text = itemText(item);\n    const playerCount = parsePlayerCount(text);\n    const candidate = {\n      slot,\n      name: item.name,\n      displayName: item.displayName,\n      playerCount\n    };\n\n    if (playerCount !== null) counted.push(candidate);\n\n    if (SURVIVAL_WORDS.some(word => text.includes(word))) {\n      let score = 1;\n      const display = normalize(item.displayName || '');\n      if (SURVIVAL_WORDS.some(word => display.includes(word))) score += 3;\n      if (ACCEPT_WORDS.some(word => text.includes(word))) score += 1;\n      survival.push({ ...candidate, score });\n    }\n  });\n\n  const namedOnline = survival\n    .filter(item => item.playerCount !== null && item.playerCount > 0)\n    .sort((a, b) => b.playerCount - a.playerCount);\n\n  if (namedOnline.length) {\n    const chosen = namedOnline[0];\n    console.log('[MCBOT] Chọn Survival/Sinh tồn có ' + chosen.playerCount + ' người online tại slot ' + chosen.slot + '.');\n    return chosen;\n  }\n\n  const hasZeroPlayerSurvival = survival.some(item => item.playerCount === 0);\n  if (hasZeroPlayerSurvival) {\n    const survivalSlots = new Set(survival.map(item => item.slot));\n    const alternatives = counted\n      .filter(item => !survivalSlots.has(item.slot) && item.playerCount > 0)\n      .sort((a, b) => b.playerCount - a.playerCount);\n\n    if (alternatives.length) {\n      const chosen = alternatives[0];\n      console.log('[MCBOT] Survival/Sinh tồn đang có 0 người; chuyển sang lựa chọn có ' +\n        chosen.playerCount + ' người online (cao nhất trong các ô có số người chơi) tại slot ' + chosen.slot + '.');\n      return chosen;\n    }\n\n    console.log('[MCBOT] Survival/Sinh tồn báo 0 người nhưng không tìm thấy lựa chọn thay thế nào có player online > 0. Dừng để tránh click nhầm.');\n    return null;\n  }\n\n  survival.sort((a, b) => b.score - a.score);\n  if (survival.length > 1 && survival[0].score === survival[1].score) return null;\n  return survival[0] || null;\n}\nfunction findCompassOrStarSlot(window) {\n  const candidates = [];\n  (window?.slots || []).forEach((item, slot) => {\n    if (!item) return;\n    const name = normalize(item.name || '');\n    if (name === 'compass' || name === 'nether_star') {\n      candidates.push({ slot, name: item.name, displayName: item.displayName });\n    }\n  });\n  if (candidates.length > 1) {\n    const compass = candidates.find(item => item.name === 'compass');\n    return compass || null;\n  }\n  return candidates[0] || null;\n}\n\nasync function clickAndWaitForGui(window, slot, label) {\n  const beforeSnapshot = windowSnapshot(window);\n  console.log(`[MCBOT] ${label}: click slot ${slot}.`);\n  await bot.clickWindow(slot, 0, 0);\n\n  // Một số server đóng GUI cũ trước rồi mới mở GUI kế tiếp.\n  // Không kết luận \"đã xong\" ngay tại frame đầu tiên currentWindow = null.\n  const deadline = Date.now() + 5000;\n  let closedAt = 0;\n\n  while (Date.now() < deadline) {\n    await delay(150);\n    const current = bot.currentWindow;\n\n    if (current && (current !== window || windowSnapshot(current) !== beforeSnapshot)) {\n      return current;\n    }\n\n    if (!current) {\n      if (!closedAt) closedAt = Date.now();\n      if (Date.now() - closedAt >= 1800) return null;\n    } else {\n      closedAt = 0;\n    }\n  }\n\n  return null;\n}\n\nfunction findGreenAcceptSlot(window) {\n  const candidates = [];\n  (window?.slots || []).forEach((item, slot) => {\n    if (!item) return;\n    const name = normalize(item.name || '');\n    const text = itemText(item);\n    const isGreenGlass = name.includes('lime_stained_glass') || name.includes('green_stained_glass') ||\n      ((text.includes('lime') || text.includes('green') || text.includes('xanh la')) && text.includes('glass'));\n    if (isGreenGlass) {\n      const score = ACCEPT_WORDS.some(word => text.includes(word)) ? 3 : 1;\n      candidates.push({ slot, score, name: item.name, displayName: item.displayName });\n    }\n  });\n  candidates.sort((a, b) => b.score - a.score);\n  if (candidates.length > 1 && candidates[0].score === candidates[1].score) return null;\n  return candidates[0] || null;\n}\n\nasync function processSpawnGui(window, depth = 0) {\n  logWindow(window, `AUTO SPAWN - đọc menu bước ${depth + 1}`);\n  if (depth > 5) {\n    console.log('[MCBOT] Menu spawn vượt quá 6 bước; dừng để tránh lặp vô hạn.');\n    activeFlow = null;\n    return;\n  }\n\n  const match = findSurvivalSlot(window);\n  if (match) {\n    console.log(`[MCBOT] Chọn mục Survival tại slot ${match.slot}: ${match.name} / ${stripFormatting(match.displayName || '')}`);\n    const nextWindow = await clickAndWaitForGui(window, match.slot, 'AUTO SPAWN - chọn Survival');\n\n    // Survival là một lựa chọn menu, không phải nút xác nhận chung.\n    // Nếu server mở menu kế tiếp, đọc menu đó rồi tiếp tục chọn mục được nhận diện.\n    if (nextWindow) {\n      return processSpawnGui(nextWindow, depth + 1);\n    }\n\n    activeFlow = null;\n    console.log('[MCBOT] Đã click mục Survival. GUI đã đóng hoặc không cập nhật; kiểm tra trạng thái trong game để xác nhận đã vào đúng chế độ.');\n    return;\n  }\n\n  // Nếu menu hiện tại chưa có Survival, thử Compass/Nether Star có trong chính GUI.\n  const fallback = depth < 3 ? findCompassOrStarSlot(window) : null;\n  if (fallback) {\n    console.log(`[MCBOT] Chưa thấy Survival; chọn ${fallback.name} trong GUI tại slot ${fallback.slot} để mở menu kế tiếp.`);\n    const nextWindow = await clickAndWaitForGui(window, fallback.slot, 'AUTO SPAWN - mở menu phụ');\n    if (nextWindow) return processSpawnGui(nextWindow, depth + 1);\n  }\n\n  console.log('[MCBOT] Không nhận diện được mục Survival/Sinh tồn hoặc Compass/Nether Star. Không click đoán; xem danh sách slot ở trên.');\n  activeFlow = null;\n}\n\nasync function processTpaGui(window) {\n  logWindow(window, 'AUTO TPA - đọc menu');\n  const match = findGreenAcceptSlot(window);\n  if (!match) {\n    console.log('[MCBOT] Không tìm được kính xanh lá xác nhận duy nhất. Không click đoán; kiểm tra danh sách GUI ở trên.');\n    activeFlow = null;\n    return;\n  }\n\n  // Kính xanh chính là nút chấp nhận TPA trên menu này: chỉ click đúng slot đó.\n  console.log(`[MCBOT] Click nút chấp nhận TPA tại slot ${match.slot}: ${match.name}`);\n  await bot.clickWindow(match.slot, 0, 0);\n  activeFlow = null;\n  console.log('[MCBOT] Đã click nút chấp nhận TPA. Kiểm tra tin nhắn server/vị trí để xác nhận teleport.');\n}\n\nasync function onWindowOpen(window) {\n  if (!activeFlow || guiBusy) return;\n  guiBusy = true;\n  const flow = activeFlow;\n  try {\n    await delay(250);\n    if (activeFlow !== flow) return;\n    if (flow === 'spawn') await processSpawnGui(window);\n    else if (flow === 'tpa') await processTpaGui(window);\n  } catch (error) {\n    console.log(`[MCBOT] Lỗi xử lý GUI (${flow}):`, error.message);\n    activeFlow = null;\n  } finally {\n    guiBusy = false;\n  }\n}\n\nfunction printCurrentGui() {\n  if (!bot.currentWindow) {\n    console.log('[MCBOT] Hiện không có GUI mở.');\n    return;\n  }\n  logWindow(bot.currentWindow, 'GUI hiện tại');\n}\n\nfunction beginTpa() {\n  if (Date.now() < tpaCooldownUntil) {\n    console.log('[MCBOT] Lệnh TPA đang hồi; đợi một chút rồi thử lại.');\n    return;\n  }\n  if (activeFlow || guiBusy) {\n    console.log('[MCBOT] Bot đang xử lý một GUI khác; chưa nhận lệnh TPA mới.');\n    return;\n  }\n  tpaCooldownUntil = Date.now() + 8000;\n  activeFlow = 'tpa';\n  console.log(`[MCBOT] Chủ ${config.ownerName} yêu cầu treo. Đang gửi /tpa ${config.ownerName}.`);\n  if (!sendChatSafely(`/tpa ${config.ownerName}`)) {\n    activeFlow = null;\n    console.log('[MCBOT] Chưa gửi được lệnh TPA; bot chưa sẵn sàng chat.');\n    return;\n  }\n  setTimeout(() => {\n    if (activeFlow === 'tpa' && !guiBusy) {\n      console.log('[MCBOT] Chưa nhận được GUI TPA. Không tự click; kiểm tra server có yêu cầu xác nhận không.');\n      activeFlow = null;\n    }\n  }, 10000);\n}\n\nbot = mineflayer.createBot({\n  host: HOST,\n  port: PORT,\n  username: USERNAME,\n  version: config.version || false,\n  auth: 'offline'\n});\n\nbot.on('spawn', () => {\n  console.log(`[MCBOT] Đã spawn vào server ${HOST}:${PORT} bằng tên ${USERNAME}.`);\n  if (authConfirmed) {\n    startLobbyOnce('đã xác thực trước khi spawn');\n  } else if (!authPromptSeen) {\n    setTimeout(() => {\n      if (!authPromptSeen || authConfirmed) startLobbyOnce('server không yêu cầu /login rõ ràng');\n    }, 6500);\n  }\n});\n\nbot.on('messagestr', message => {\n  const cleanMessage = stripFormatting(message);\n  console.log('[SERVER]', cleanMessage);\n  handleAuthMessage(cleanMessage);\n});\n\nbot.on('windowOpen', window => { void onWindowOpen(window); });\n\nbot.on('chat', (username, message) => {\n  if (String(username).toLowerCase() !== OWNER) return;\n  const command = normalize(message).trim();\n  if (command === 'treo') beginTpa();\n  else if (command === '.spawn') {\n    lobbyStarted = false;\n    void activateLobbyItem();\n  } else if (command === '.gui') printCurrentGui();\n  else if (command === '.status') {\n    console.log(`[MCBOT] host=${HOST}:${PORT}; flow=${activeFlow || 'idle'}; owner=${config.ownerName}`);\n  }\n});\n\nbot.on('kicked', reason => console.log('[MCBOT] Bị kick:', typeof reason === 'string' ? reason : JSON.stringify(reason)));\nbot.on('error', error => console.log('[MCBOT] Lỗi kết nối:', error.message));\nbot.on('end', reason => {\n  activeFlow = null;\n  console.log('[MCBOT] Mất kết nối:', reason || 'connection ended');\n  console.log('[MCBOT] Bản Community v1 chưa tự reconnect; chạy lại npm start sau khi kiểm tra lý do ngắt.');\n});\n\nprocess.on('SIGINT', () => {\n  console.log('\\n[MCBOT] Đang thoát...');\n  try { bot.quit('User exit'); } catch (_) {}\n  setTimeout(() => process.exit(0), 300);\n});\n";
-
-  const form = document.getElementById('configForm');
-  const message = document.getElementById('message');
-  const result = document.getElementById('result');
-  const codeOutput = document.getElementById('codeOutput');
-  const activationCodeOutput = document.getElementById('activationCodeOutput');
-  const clean = value => String(value || '').trim();
-  let currentActivationCode = '';
-
-  const validHost = host => {
-    if (host.includes(':')) {
-      try { return new URL('http://[' + host + ']/').hostname.length > 0; }
-      catch (_) { return false; }
-    }
-    if (/^\d+(?:\.\d+){3}$/.test(host)) {
-      const parts = host.split('.').map(Number);
-      return parts.every(part => Number.isInteger(part) && part >= 0 && part <= 255);
-    }
-    return host.length <= 253 && host.split('.').every(label =>
-      label.length >= 1 && label.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
-    );
-  };
-
-  function makeActivationCode() {
-    const bytes = new Uint8Array(8);
-    crypto.getRandomValues(bytes);
-    return 'MCB' + Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+(function(){
+ const tabs=[...document.querySelectorAll('[data-account-mode]')],admin=document.getElementById('accountAdminFields'),email=document.getElementById('accountEmail'),identity=document.getElementById('accountIdentityStage'),credential=document.getElementById('accountCredentialStage'),passwordField=document.getElementById('accountPasswordField'),discordField=document.getElementById('accountDiscordField'),otpField=document.getElementById('accountOtpField'),otpSendField=document.getElementById('accountOtpSendField'),submit=document.getElementById('accountSubmit'),note=document.getElementById('accountPreviewNote'),musicCard=document.getElementById('minecraftMusicCard'),musicPlayer=document.getElementById('minecraftMusicPlayer'),musicButton=document.getElementById('minecraftMusicToggle');
+ const password=document.getElementById('accountPassword'),discord=document.getElementById('accountDiscordId'),otp=document.getElementById('accountLoginOtp');
+ const musicPlaylist='aBkTkxKDduc,Gpd85y_iTxY,DZ47H84Bc_Q,atgjKEgSqSU';
+ let mode='login',stage=0,identityIsGmail=false;
+ const tr=(v)=>window.mcbotTranslate(v,window.mcbotLanguage||'vi');
+ function stopMusic(){musicPlayer.replaceChildren();musicButton.textContent=tr('BẬT NHẠC');musicButton.setAttribute('aria-pressed','false')}
+ musicButton.addEventListener('click',()=>{if(musicPlayer.firstElementChild){stopMusic();return}const frame=document.createElement('iframe');frame.className='music-frame';frame.title='Minecraft C418 chill soundtrack';frame.src='https://www.youtube-nocookie.com/embed/aBkTkxKDduc?autoplay=1&controls=1&loop=1&playlist='+musicPlaylist+'&playsinline=1&rel=0&enablejsapi=1';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;musicPlayer.replaceChildren(frame);musicButton.textContent=tr('TẮT NHẠC');musicButton.setAttribute('aria-pressed','true')});
+ function resetStage(){stage=0;identity.classList.remove('portal-hidden');credential.classList.add('portal-hidden');passwordField.classList.add('portal-hidden');discordField.classList.add('portal-hidden');otpField.classList.add('portal-hidden');otpSendField.classList.add('portal-hidden');submit.textContent=tr('TIẾP THEO');note.classList.remove('ok');note.textContent=tr('Nhập tên tài khoản hoặc Gmail để tiếp tục.')}
+ function setMode(next){mode=next;stage=0;tabs.forEach(t=>t.classList.toggle('active',t.dataset.accountMode===mode));admin.classList.toggle('portal-hidden',mode!=='admin');identity.classList.toggle('portal-hidden',mode==='admin');credential.classList.add('portal-hidden');musicCard.classList.remove('portal-hidden');submit.textContent=tr(mode==='admin'?'XÁC MINH ADMIN':'TIẾP THEO');note.classList.remove('ok');note.textContent=tr(mode==='admin'?'Admin chỉ xác minh bằng OTP gửi đến Gmail quản trị.':'Nhập tên tài khoản hoặc Gmail để tiếp tục.')}
+ tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
+ function otpDemo(target){note.classList.remove('ok');note.textContent=tr('Đã kiểm tra địa chỉ '+target+'. Đây là bản xem trước nên chưa thể gửi OTP thật vì chưa có backend/email service.')}
+ document.getElementById('requestLoginOtp').addEventListener('click',()=>{const v=email.value.trim();if(!/^[^\s@]+@gmail\.com$/i.test(v)){note.textContent=tr('Nhập Gmail hợp lệ để yêu cầu mã OTP.');return}otpDemo(v)});
+ document.getElementById('requestAdminOtp').addEventListener('click',()=>otpDemo('anvo3971@gmail.com'));
+ document.getElementById('accountPreviewForm').addEventListener('submit',e=>{
+  e.preventDefault();note.classList.remove('ok');
+  if(mode==='admin'){note.textContent=tr('Backend chưa kết nối nên chưa thể xác thực Admin.');return}
+  if(stage===0){
+   const v=email.value.trim();if(!v){note.textContent=tr('Vui lòng nhập tên tài khoản hoặc Gmail.');email.focus();return}
+   identityIsGmail=/^[^\s@]+@gmail\.com$/i.test(v);
+   if(v.includes('@')&&!identityIsGmail){note.textContent=tr('Gmail chưa hợp lệ. Hãy nhập địa chỉ kết thúc bằng @gmail.com.');email.focus();return}
+   if(!identityIsGmail&&!/^[A-Za-z0-9_]{3,24}$/.test(v)){note.textContent=tr('Tên tài khoản phải dài 3–24 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới.');email.focus();return}
+   identity.classList.add('portal-hidden');credential.classList.remove('portal-hidden');
+   passwordField.classList.toggle('portal-hidden',identityIsGmail);otpField.classList.toggle('portal-hidden',!identityIsGmail);otpSendField.classList.toggle('portal-hidden',!identityIsGmail);discordField.classList.toggle('portal-hidden',mode!=='register');
+   stage=1;submit.textContent=tr(mode==='register'?'ĐĂNG KÝ':'ĐĂNG NHẬP');
+   note.textContent=tr(identityIsGmail?'Nhập mã OTP Gmail để tiếp tục.':'Nhập mật khẩu'+(mode==='register'?' và Discord User ID':'')+' để tiếp tục.');return;
   }
-
-  function toBase64Utf8(value) {
-    const bytes = new TextEncoder().encode(value);
-    let binary = '';
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    return btoa(binary);
-  }
-
-  function buildInstallerSource() {
-    const lines = [
-      "'use strict';",
-      "const fs = require('node:fs');",
-      "const path = require('node:path');",
-      "const os = require('node:os');",
-      "const { spawnSync } = require('node:child_process');",
-      "const activationCode = " + JSON.stringify(currentActivationCode) + ";",
-      "const botSource = " + JSON.stringify(codeOutput.value) + ";",
-      "const prefix = process.env.PREFIX;",
-      "if (!prefix || !fs.existsSync(path.join(prefix, 'bin', 'bash'))) { console.error('Lệnh này chỉ chạy trong Termux.'); process.exit(1); }",
-      "if (!/^MCB[A-F0-9]{16}$/.test(activationCode)) { console.error('Mã kích hoạt không hợp lệ.'); process.exit(1); }",
-      "const home = os.homedir();",
-      "const root = path.join(home, '.mcbot-community');",
-      "const profiles = path.join(root, 'profiles');",
-      "const profile = path.join(profiles, activationCode);",
-      "const runtime = path.join(root, 'runtime');",
-      "const launcher = path.join(prefix, 'bin', activationCode);",
-      "if (fs.existsSync(profile) || fs.existsSync(launcher)) { console.error('Mã ' + activationCode + ' đã tồn tại. Không ghi đè bot cũ. Muốn chạy bot cũ, chỉ nhập mã đó; muốn cài bot khác, tạo mã mới.'); process.exit(2); }",
-      "fs.mkdirSync(profiles, { recursive: true });",
-      "fs.mkdirSync(runtime, { recursive: true });",
-      "fs.mkdirSync(profile);",
-      "const botPath = path.join(profile, 'bot.js');",
-      "try {",
-      "  fs.writeFileSync(botPath, botSource, { flag: 'wx' });",
-      "  const install = spawnSync('npm', ['install', '--prefix', runtime, 'mineflayer@^4.39.0'], { stdio: 'inherit' });",
-      "  if (install.error) throw install.error;",
-      "  if (install.status !== 0) throw new Error('npm install thất bại (mã ' + install.status + ').');",
-      "  const check = spawnSync('node', ['--check', botPath], { stdio: 'inherit' });",
-      "  if (check.error) throw check.error;",
-      "  if (check.status !== 0) throw new Error('bot.js không vượt qua kiểm tra cú pháp.');",
-      "  const bash = path.join(prefix, 'bin', 'bash');",
-      "  const launcherLines = [",
-      "    '#!' + bash,",
-      "    'PROFILE=\"$HOME/.mcbot-community/profiles/' + activationCode + '\"',",
-      "    'RUNTIME=\"$HOME/.mcbot-community/runtime/node_modules\"',",
-      "    'if [ ! -f \"$PROFILE/bot.js\" ]; then echo \"Không tìm thấy bot đã lưu.\"; exit 1; fi',",
-      "    'if [ ! -d \"$RUNTIME/mineflayer\" ]; then echo \"Thiếu Mineflayer. Hãy cài lại thư viện.\"; exit 1; fi',",
-      "    'export NODE_PATH=\"$RUNTIME\"',",
-      "    'cd \"$PROFILE\" || exit 1',",
-      "    'exec node bot.js \"$@\"',",
-      "    ''",
-      "  ].join(String.fromCharCode(10));",
-      "  fs.writeFileSync(launcher, launcherLines, { flag: 'wx', mode: 0o755 });",
-      "  fs.chmodSync(launcher, 0o755);",
-      "  console.log('');",
-      "  console.log('MCBOT đã được cài và lưu riêng thành công.');",
-      "  console.log('Mã kích hoạt: ' + activationCode);",
-      "  console.log('LẦN SAU: mở Termux, nhập đúng mã này rồi nhấn Enter.');",
-      "} catch (error) {",
-      "  try { fs.rmSync(profile, { recursive: true, force: true }); } catch (_) {}",
-      "  try { fs.rmSync(launcher, { force: true }); } catch (_) {}",
-      "  console.error('Cài đặt MCBOT thất bại:', error.message);",
-      "  process.exit(1);",
-      "}"
-    ];
-    return lines.join(String.fromCharCode(10));
-  }
-
-  function buildSetupCommand() {
-    const encoded = toBase64Utf8(buildInstallerSource());
-    return "node -e \"eval(Buffer.from('" + encoded + "', 'base64').toString('utf8'))\"";
-  }
-
-  async function copyText(value, successMessage) {
-    try {
-      await navigator.clipboard.writeText(value);
-      message.textContent = successMessage;
-      message.classList.add('ok');
-    } catch (_) {
-      message.textContent = 'Không sao chép được. Hãy cấp quyền clipboard cho trình duyệt rồi thử lại.';
-      message.classList.remove('ok');
-    }
-  }
-
-  document.getElementById('copySetup').addEventListener('click', () => {
-    if (!codeOutput.value || !currentActivationCode) return;
-    copyText(buildSetupCommand(), 'Đã sao chép lệnh cài đặt một lần. Dán vào Termux để lưu bot và tạo mã kích hoạt.');
-  });
-
-  document.getElementById('copyActivation').addEventListener('click', () => {
-    if (!currentActivationCode) return;
-    copyText(currentActivationCode, 'Đã sao chép mã chạy bot. Lần sau chỉ cần nhập mã này vào Termux.');
-  });
-
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    result.classList.remove('show');
-    codeOutput.value = '';
-    currentActivationCode = '';
-    message.classList.remove('ok');
-
-    const data = {
-      host: clean(form.host.value),
-      port: Number(form.port.value),
-      username: clean(form.username.value),
-      serverPassword: String(form.serverPassword.value || ''),
-      ownerName: clean(form.ownerName.value)
-    };
-
-    const missing = [];
-    if (!data.host) missing.push('IP server');
-    if (!form.port.value || !Number.isInteger(data.port) || data.port < 1 || data.port > 65535) missing.push('port hợp lệ');
-    if (!data.username) missing.push('tên bot');
-    if (!data.ownerName) missing.push('tên chủ');
-    if (!validHost(data.host)) missing.push('host phải là domain, IPv4 hoặc IPv6 hợp lệ');
-    if (!/^[A-Za-z0-9_]{3,16}$/.test(data.username)) missing.push('tên bot 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
-    if (!/^[A-Za-z0-9_]{3,16}$/.test(data.ownerName)) missing.push('tên chủ 3–16 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới');
-    if (/\s/.test(data.serverPassword)) missing.push('mật khẩu không được chứa khoảng trắng');
-    if (data.serverPassword.length > 100) missing.push('mật khẩu tối đa 100 ký tự');
-
-    if (missing.length) {
-      message.textContent = 'Vui lòng nhập đúng và đủ thông tin: ' + missing.join(', ') + '.';
-      return;
-    }
-
-    if (!window.crypto || typeof crypto.getRandomValues !== 'function') {
-      message.textContent = 'Trình duyệt không hỗ trợ tạo mã kích hoạt an toàn. Hãy dùng trình duyệt mới.';
-      return;
-    }
-
-    const payload = {
-      host: data.host,
-      port: data.port,
-      username: data.username,
-      serverPassword: data.serverPassword,
-      ownerName: data.ownerName,
-      version: false,
-      auth: 'offline'
-    };
-
-    const marker = '/*__MCBOT_CONFIG__*/';
-    if (BOT_TEMPLATE.split(marker).length !== 2) {
-      message.textContent = 'Mẫu bot bị lỗi: không tìm thấy đúng một vị trí chèn cấu hình.';
-      return;
-    }
-
-    currentActivationCode = makeActivationCode();
-    activationCodeOutput.textContent = currentActivationCode;
-    codeOutput.value = BOT_TEMPLATE.replace(marker, JSON.stringify(payload, null, 2));
-    result.classList.add('show');
-    message.textContent = 'Đã tạo bot riêng. Cài một lần bằng lệnh Termux; lần sau chỉ nhập mã kích hoạt.';
-    message.classList.add('ok');
-  });
-
-  form.addEventListener('reset', () => {
-    message.textContent = '';
-    message.classList.remove('ok');
-    result.classList.remove('show');
-    codeOutput.value = '';
-    activationCodeOutput.textContent = '';
-    currentActivationCode = '';
-  });
+  if(identityIsGmail){if(!/^\d{8}$/.test(otp.value.trim())){note.textContent=tr('Vui lòng nhập OTP gồm đúng 8 chữ số.');otp.focus();return}}
+  else if(password.value.length<8){note.textContent=tr('Mật khẩu phải có ít nhất 8 ký tự.');password.focus();return}
+  if(mode==='register'&&!/^\d{17,20}$/.test(discord.value.trim())){note.textContent=tr('Discord User ID phải gồm 17–20 chữ số.');discord.focus();return}
+  if(mode==='register'){enterGenerator(tr('Đã hoàn tất bước đăng ký giao diện. Tài khoản/OTP chưa được xác minh hoặc lưu vì backend chưa kết nối.'));return}
+  note.textContent=tr('Backend chưa kết nối nên chưa thể xác thực đăng nhập.');
+ });
+ const portal=document.getElementById('accountPortal'),generator=document.getElementById('generatorPanel'),generatorHead=document.getElementById('generatorHead');
+ function enterGenerator(message){portal.style.display='none';generator.style.display='block';generatorHead.style.display='flex';note.classList.add('ok');note.textContent=message;generatorHead.scrollIntoView({behavior:'smooth',block:'start'})}
+ document.getElementById('backToPortal').addEventListener('click',()=>{generator.style.display='none';generatorHead.style.display='none';portal.style.display='block';resetStage();portal.scrollIntoView({behavior:'smooth',block:'start'})});
+ resetStage();
+})();
 </script>
 <script>
 (function(){
