@@ -376,12 +376,12 @@
    const password=document.getElementById('accountRegisterPassword').value;
    const confirm=document.getElementById('accountRegisterPasswordConfirm').value;
    const otp=document.getElementById('accountRegisterOtp').value.trim();
-   if(!/^[^\\s@]+@gmail\\.com$/i.test(email.value.trim())){note.textContent='Vui lòng nhập địa chỉ Gmail hợp lệ.';email.focus();return}
+   if(!/^[^\s@]+@gmail\.com$/i.test(email.value.trim())){note.textContent='Vui lòng nhập địa chỉ Gmail hợp lệ.';email.focus();return}
    if(!generatedUsername.value){note.textContent='Không thể tạo tên tài khoản từ Gmail này.';return}
-   if(!/^\\d{17,20}$/.test(discordId.value.trim())){note.textContent='Discord User ID phải gồm 17–20 chữ số.';discordId.focus();return}
+   if(!/^\d{17,20}$/.test(discordId.value.trim())){note.textContent='Discord User ID phải gồm 17–20 chữ số.';discordId.focus();return}
    if(password.length<8){note.textContent='Mật khẩu phải có ít nhất 8 ký tự.';document.getElementById('accountRegisterPassword').focus();return}
    if(password!==confirm){note.textContent='Hai mật khẩu không khớp.';return}
-   if(!/^\\d{8}$/.test(otp)){note.textContent='Vui lòng nhập OTP gồm đúng 8 chữ số.';document.getElementById('accountRegisterOtp').focus();return}
+   if(!/^\d{8}$/.test(otp)){note.textContent='Vui lòng nhập OTP gồm đúng 8 chữ số.';document.getElementById('accountRegisterOtp').focus();return}
    enterGenerator('Đã mở giao diện tạo Bot MC ở chế độ xem trước. OTP và tài khoản chưa được xác minh/lưu vì backend chưa kết nối.');
    return;
   }
