@@ -44,6 +44,22 @@
     .menu-troll{margin-top:18px;padding-top:14px;border-top:1px solid #34563a;color:#a4ed78;font-weight:900;text-align:center}
     @media(max-width:620px){.brand{gap:10px}.brand-main{gap:10px}.menu-toggle{width:44px;height:44px}}
 
+
+/* Account menu refresh */
+.portal{padding:clamp(18px,3.2vw,30px)}
+.portal-hero{margin-bottom:16px;gap:12px}
+.portal-hero>div{max-width:760px}
+.portal-kicker{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #527b43;border-radius:999px;background:#132719;font-size:10px;letter-spacing:.16em}
+.portal h2{margin:12px 0 8px;letter-spacing:.015em}
+.portal-mode-switch{display:grid;gap:10px;margin:18px 0 22px}
+.portal-admin-tab{width:100%;min-height:48px;border:1px solid #587b45;border-radius:12px;background:linear-gradient(110deg,#1c3020,#142419);color:#cce8c2;font-size:13px;font-weight:950;letter-spacing:.12em;cursor:pointer;transition:.18s}
+.portal-admin-tab.active{border-color:#a4ed78;background:linear-gradient(135deg,#a4ed78,#4fbd60);color:#102414;box-shadow:0 6px 20px #79db6530}
+.portal-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.portal-tabs button{min-height:58px;border-radius:13px;font-size:clamp(13px,2vw,15px)}
+.portal-tabs button:not(.active){background:#0e1d13;border-color:#38583a;color:#c2d6bf}
+.portal-tabs button.active{background:linear-gradient(135deg,#a4ed78,#4fbd60);border-color:#a4ed78;color:#102414;box-shadow:0 7px 22px #79db6540}
+@media(max-width:620px){.portal{padding:18px 15px}.portal-mode-switch{gap:8px;margin:15px 0 19px}.portal-admin-tab{min-height:46px}.portal-tabs button{min-height:55px;padding:10px 7px}}
+
 </style>
 </head>
 <body>
@@ -64,11 +80,7 @@
       <div class="portal-hero">
         <div><div class="portal-kicker">✦ MINECRAFT COMMUNITY CONTROL</div><h2>MCBOT<br><span style="color:#a4ed78">COMMUNITY PORTAL</span></h2><p>Đăng nhập, tạo tài khoản hoặc truy cập khu vực quản trị.</p></div>
       </div>
-      <div class="portal-tabs" role="tablist" aria-label="Khu vực tài khoản">
-        <button type="button" class="active" data-account-mode="login">ĐĂNG NHẬP</button>
-        <button type="button" data-account-mode="register">ĐĂNG KÝ</button>
-        <button type="button" data-account-mode="admin">ADMIN</button>
-      </div>
+      <div class="portal-mode-switch"><button type="button" class="portal-admin-tab" data-account-mode="admin">♛ ADMIN</button><div class="portal-tabs" role="tablist" aria-label="Khu vực tài khoản"><button type="button" class="active" data-account-mode="login">ĐĂNG NHẬP</button><button type="button" data-account-mode="register">ĐĂNG KÝ</button></div></div>
       <div class="music-card" id="minecraftMusicCard">
         <div class="music-top">
           <div><div class="music-title">♫ MINECRAFT CHILL RADIO</div><div class="music-subtitle">C418 · Sweden → Subwoofer Lullaby → Mice on Venus → Aria Math</div></div>
