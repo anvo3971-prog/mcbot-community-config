@@ -369,8 +369,33 @@
  document.getElementById('requestLoginOtp').addEventListener('click',()=>otpDemo(email.value||'Gmail tài khoản'));
  document.getElementById('requestEmailOtp').addEventListener('click',()=>otpDemo(email.value||'Gmail đăng ký'));
  document.getElementById('requestAdminOtp').addEventListener('click',()=>otpDemo('anvo3971@gmail.com'));
- document.getElementById('accountPreviewForm').addEventListener('submit',e=>{e.preventDefault();note.classList.remove('ok');if(mode==='register'){updateGeneratedUsername();if(!/^[^\s@]+@gmail\.com$/i.test(email.value.trim())){note.textContent='Vui lòng nhập địa chỉ Gmail hợp lệ.';return}if(!generatedUsername.value){note.textContent='Không thể tạo tên tài khoản từ Gmail này.';return}if(!discordId.value.trim()){note.textContent='Discord User ID là bắt buộc để khôi phục tài khoản.';discordId.focus();return}if(document.getElementById('accountRegisterPassword').value!==document.getElementById('accountRegisterPasswordConfirm').value){note.textContent='Hai mật khẩu không khớp.';return}}note.textContent=window.mcbotTranslate('Đây mới là giao diện. Backend chưa kết nối nên chưa thể đăng nhập, tạo tài khoản hoặc xác minh Admin.',window.mcbotLanguage||'vi')});
+ document.getElementById('accountPreviewForm').addEventListener('submit',e=>{
+  e.preventDefault();note.classList.remove('ok');
+  if(mode==='register'){
+   updateGeneratedUsername();
+   const password=document.getElementById('accountRegisterPassword').value;
+   const confirm=document.getElementById('accountRegisterPasswordConfirm').value;
+   const otp=document.getElementById('accountRegisterOtp').value.trim();
+   if(!/^[^\\s@]+@gmail\\.com$/i.test(email.value.trim())){note.textContent='Vui lòng nhập địa chỉ Gmail hợp lệ.';email.focus();return}
+   if(!generatedUsername.value){note.textContent='Không thể tạo tên tài khoản từ Gmail này.';return}
+   if(!/^\\d{17,20}$/.test(discordId.value.trim())){note.textContent='Discord User ID phải gồm 17–20 chữ số.';discordId.focus();return}
+   if(password.length<8){note.textContent='Mật khẩu phải có ít nhất 8 ký tự.';document.getElementById('accountRegisterPassword').focus();return}
+   if(password!==confirm){note.textContent='Hai mật khẩu không khớp.';return}
+   if(!/^\\d{8}$/.test(otp)){note.textContent='Vui lòng nhập OTP gồm đúng 8 chữ số.';document.getElementById('accountRegisterOtp').focus();return}
+   enterGenerator('Đã mở giao diện tạo Bot MC ở chế độ xem trước. OTP và tài khoản chưa được xác minh/lưu vì backend chưa kết nối.');
+   return;
+  }
+  note.textContent=window.mcbotTranslate('Backend chưa kết nối nên chưa thể xác thực đăng nhập hoặc Admin.',window.mcbotLanguage||'vi')
+ });
  const portal=document.getElementById('accountPortal'), generator=document.getElementById('generatorPanel'), generatorHead=document.getElementById('generatorHead');
+ function enterGenerator(message){
+  portal.style.display='none';
+  generator.style.display='block';
+  generatorHead.style.display='flex';
+  note.classList.add('ok');
+  note.textContent=message;
+  generatorHead.scrollIntoView({behavior:'smooth',block:'start'});
+ }
 
  document.getElementById('backToPortal').addEventListener('click',()=>{generator.style.display='none';generatorHead.style.display='none';portal.style.display='block';portal.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
