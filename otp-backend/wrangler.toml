@@ -1,0 +1,12 @@
+name = "mcbot-community-otp"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+
+[[kv_namespaces]]
+binding = "OTP_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+APP_ORIGIN = "https://anvo3971-prog.github.io"
+ADMIN_EMAIL = "anvo3971@gmail.com"
+MAIL_FROM = "MCBOT Community <verify@YOUR_VERIFIED_DOMAIN>"
